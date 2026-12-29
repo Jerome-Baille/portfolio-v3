@@ -1,10 +1,10 @@
 import { Component, Input } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 
 @Component({
   selector: 'app-project-tags',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './project-tags.component.html',
   styleUrl: './project-tags.component.css'
 })

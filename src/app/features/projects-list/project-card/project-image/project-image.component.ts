@@ -1,11 +1,11 @@
 import { Component, Input } from '@angular/core';
-import { CommonModule } from '@angular/common';
+
 import { ImageFormats } from '../../../../shared/interfaces/project.interface';
 
 @Component({
   selector: 'app-project-image',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './project-image.component.html',
   styleUrl: './project-image.component.css'
 })
