@@ -1,9 +1,11 @@
-import { Component, signal, inject, DestroyRef } from '@angular/core';
+import { Component, ElementRef, signal, inject, DestroyRef } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { finalize, timer } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { EmailService } from '../../../core/services/email.service';
 import { TranslatePipe } from '@ngx-translate/core';
+
+type ContactField = 'name' | 'email' | 'subject' | 'message';
 
 @Component({
   selector: 'app-contact',
@@ -16,6 +18,7 @@ export class ContactComponent {
   private fb = inject(FormBuilder);
   private emailService = inject(EmailService);
   private destroyRef = inject(DestroyRef);
+  private element: HTMLElement = inject(ElementRef).nativeElement;
 
   contactForm = this.fb.nonNullable.group({
     name: ['', [Validators.required, Validators.minLength(2)]],
@@ -27,18 +30,19 @@ export class ContactComponent {
   isSubmitted = signal(false);
   submitSuccess = signal(false);
   isLoading = signal(false);
+  /** Translation key of the sending error */
   errorMessage = signal<string | null>(null);
-
-  get formControls() {
-    return this.contactForm.controls;
-  }
 
   onSubmit(): void {
     this.isSubmitted.set(true);
     this.closeSuccessMessage();
     this.closeErrorMessage();
 
-    if (this.contactForm.invalid) return;
+    if (this.contactForm.invalid) {
+      const [field] = Object.entries(this.contactForm.controls).find(([, control]) => control.invalid) ?? [];
+      this.element.querySelector<HTMLElement>('#' + field)?.focus();
+      return;
+    }
 
     this.isLoading.set(true);
 
@@ -56,7 +60,7 @@ export class ContactComponent {
         },
         error: (error) => {
           console.error('Error sending email:', error);
-          this.errorMessage.set('Failed to send email. Please try again later.');
+          this.errorMessage.set('CONTACT.ERRORS.SEND_FAILED');
           this.autoClear(() => this.errorMessage.set(null));
         }
       });
@@ -70,16 +74,14 @@ export class ContactComponent {
     this.errorMessage.set(null);
   }
 
-  showError(field: 'name' | 'email' | 'subject' | 'message'): boolean {
-    return this.isSubmitted() && this.formControls[field].invalid;
-  }
+  /** Translation key (and parameters) of the error to display under a field, once the form was submitted */
+  getError(field: ContactField): { key: string; params?: { length: number } } | null {
+    const errors = this.contactForm.controls[field].errors;
+    if (!this.isSubmitted() || !errors) return null;
 
-  getErrorMessage(field: 'name' | 'email' | 'subject' | 'message'): string {
-    const errors = this.formControls[field].errors;
-    if (errors?.['required']) return `${field.charAt(0).toUpperCase() + field.slice(1)} is required`;
-    if (errors?.['minlength']) return `${field.charAt(0).toUpperCase() + field.slice(1)} must be at least ${errors['minlength'].requiredLength} characters`;
-    if (errors?.['email']) return 'Please enter a valid email address';
-    return '';
+    if (errors['required']) return { key: 'CONTACT.ERRORS.REQUIRED' };
+    if (errors['minlength']) return { key: 'CONTACT.ERRORS.MIN_LENGTH', params: { length: errors['minlength'].requiredLength } };
+    return { key: 'CONTACT.ERRORS.EMAIL' };
   }
 
   private autoClear(callback: () => void): void {

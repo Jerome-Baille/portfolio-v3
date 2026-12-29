@@ -13,15 +13,20 @@
     type="image/webp"
   />
   <img
+    [attr.loading]="eager ? 'eager' : 'lazy'"
+    width="600"
+    height="342"
     [src]="thumbnails && thumbnails.length > 0 ? thumbnails[0].png : (mockups && mockups.length > 0 ? mockups[0].png : screenshot?.png)"
-    [alt]="title + ' project thumbnail'"
+    [alt]="title"
     class="w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
   />
 </picture>
 } @else {
 <img
   src="assets/placeholder-project.svg"
-  [alt]="title + ' placeholder image'"
+  width="800"
+  height="450"
+  [alt]="title"
   class="w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
 />
 }

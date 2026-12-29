@@ -7,10 +7,12 @@ import {
   ChangeDetectionStrategy,
 } from '@angular/core';
 import { Project, ImageFormats } from '../../../shared/interfaces/project.interface';
+import { TranslatePipe } from '@ngx-translate/core';
 
 @Component({
   selector: 'app-project-detail-gallery',
   standalone: true,
+  imports: [TranslatePipe],
   templateUrl: './project-detail-gallery.component.html',
   styleUrl: './project-detail-gallery.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -26,8 +28,11 @@ export class ProjectDetailGalleryComponent {
    */
   private readonly swappedWithIndex = signal<number | null>(null);
 
-  /** Computed mockups array for the template */
-  readonly mockups = computed(() => this.project()?.mockups ?? []);
+  /** Images of the gallery: the mockups or, failing that, the screenshot */
+  readonly mockups = computed(() => {
+    const { mockups = [], screenshot } = this.project() ?? {};
+    return mockups.length === 0 && screenshot?.png ? [screenshot] : mockups;
+  });
   
     /** Computed thumbnails array for the template */
     readonly thumbnails = computed(() => this.project()?.thumbnails ?? []);

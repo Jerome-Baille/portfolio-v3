@@ -1,7 +1,7 @@
 <!-- Tech stack (moved from parent) -->
 <div class="mb-16" role="region" aria-labelledby="tech-stack-heading">
   <h2 id="tech-stack-heading" class="section-title text-2xl mb-8">
-    Tech Stack
+    {{ 'PROJECT_DETAIL.TECH_STACK' | translate }}
   </h2>
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
     @if (project()?.fullStack && project()?.fullStack?.frontend &&
@@ -12,12 +12,12 @@
       aria-labelledby="frontend-tech"
     >
       <h3 id="frontend-tech" class="text-xl mb-4 flex items-center gap-2">
-        <span class="material-symbols-outlined"> monitor </span>
+        <span class="material-symbols-outlined" aria-hidden="true"> monitor </span>
         Frontend
       </h3>
       <ul
         class="list-disc pl-5 text-gray-300"
-        aria-label="Frontend technologies"
+        aria-labelledby="frontend-tech"
       >
         @for (tech of project()?.fullStack?.frontend || []; track tech) {
         <li class="mb-1">{{ tech }}</li>
@@ -32,12 +32,12 @@
       aria-labelledby="backend-tech"
     >
       <h3 id="backend-tech" class="text-xl mb-4 flex items-center gap-2">
-        <span class="material-symbols-outlined"> dns </span>
+        <span class="material-symbols-outlined" aria-hidden="true"> dns </span>
         Backend
       </h3>
       <ul
         class="list-disc pl-5 text-gray-300"
-        aria-label="Backend technologies"
+        aria-labelledby="backend-tech"
       >
         @for (tech of project()?.fullStack?.backend || []; track tech) {
         <li class="mb-1">{{ tech }}</li>
@@ -52,12 +52,12 @@
       aria-labelledby="database-tech"
     >
       <h3 id="database-tech" class="text-xl mb-4 flex items-center gap-2">
-        <span class="material-symbols-outlined"> database </span>
-        Database
+        <span class="material-symbols-outlined" aria-hidden="true"> database </span>
+        {{ 'PROJECT_DETAIL.DATABASE' | translate }}
       </h3>
       <ul
         class="list-disc pl-5 text-gray-300"
-        aria-label="Database technologies"
+        aria-labelledby="database-tech"
       >
         @for (tech of project()?.fullStack?.database || []; track tech) {
         <li class="mb-1">{{ tech }}</li>
@@ -72,12 +72,12 @@
       aria-labelledby="extension-tech"
     >
       <h3 id="extension-tech" class="text-xl mb-4 flex items-center gap-2">
-        <span class="material-symbols-outlined"> extension </span>
-		Extension
+        <span class="material-symbols-outlined" aria-hidden="true"> extension </span>
+        {{ 'PROJECT_DETAIL.EXTENSION' | translate }}
       </h3>
       <ul
         class="list-disc pl-5 text-gray-300"
-        aria-label="Extension technologies"
+        aria-labelledby="extension-tech"
       >
         @for (tech of project()?.fullStack?.extension || []; track tech) {
         <li class="mb-1">{{ tech }}</li>

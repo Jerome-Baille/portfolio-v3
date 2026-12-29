@@ -1,6 +1,6 @@
 <!-- Project description and details (moved from parent) -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-	<div class="col-span-2">
+	<div class="md:col-span-2">
 		<h2 class="section-title text-2xl mb-6" id="about-project">
 			{{ 'PROJECT_DETAIL.ABOUT_PROJECT' | translate }}
 		</h2>
@@ -21,7 +21,7 @@
 		aria-labelledby="project-details-heading"
 	>
 		<h2 class="flex items-center gap-2 text-xl text-white mb-4" id="project-details-heading">
-			<span class="material-symbols-outlined"> info </span>
+			<span class="material-symbols-outlined" aria-hidden="true"> info </span>
 			{{ 'PROJECT_DETAIL.PROJECT_DETAILS' | translate }}
 		</h2>
 		<div class="mb-4">
@@ -39,7 +39,7 @@
 		<div
 			class="flex flex-col gap-3 mt-6"
 			role="navigation"
-			aria-label="Project links"
+			[attr.aria-label]="'A11Y.PROJECT_LINKS' | translate"
 		>
 		@if (project()?.website || project()?.github) {
 			<h3 class="text-sm uppercase text-gray-400">{{ 'PROJECT_DETAIL.LINKS' | translate }}</h3>
@@ -50,10 +50,10 @@
 				target="_blank"
 				rel="noopener"
 				class="project-link flex items-center text-primary hover:text-primary-dark transition-colors relative pb-1 w-fit"
-				[attr.aria-label]="'Visit live demo of ' + project()?.title"
+				[attr.aria-label]="'A11Y.DEMO_OF' | translate: { title: project()?.title }"
 			>
-				<span class="material-symbols-outlined"> open_in_new </span>
-				<span class="text-primary">{{ 'PROJECT_DETAIL.LIVE_DEMO' | translate }}</span>
+				<span class="material-symbols-outlined" aria-hidden="true"> open_in_new </span>
+				<span>{{ 'PROJECT_DETAIL.LIVE_DEMO' | translate }}</span>
 			</a>
 			}
 
@@ -63,10 +63,10 @@
 				target="_blank"
 				rel="noopener"
 				class="project-link flex items-center text-primary hover:text-primary-dark transition-colors relative pb-1 w-fit"
-				[attr.aria-label]="'View frontend GitHub repository for ' + (project()?.title || 'project')"
+				[attr.aria-label]="'A11Y.CODE_OF' | translate: { title: project()?.title }"
 			>
-				<span class="material-symbols-outlined"> code </span>
-				<span class="text-primary">GitHub</span>
+				<span class="material-symbols-outlined" aria-hidden="true"> code </span>
+				<span>GitHub</span>
 			</a>
 			}
 
@@ -76,10 +76,9 @@
 				target="_blank"
 				rel="noopener"
 				class="project-link flex items-center text-primary hover:text-primary-dark transition-colors relative pb-1 w-fit"
-				[attr.aria-label]="'View backend GitHub repository for ' + (project()?.title || 'project')"
 			>
-				<span class="material-symbols-outlined"> code </span>
-				<span class="text-primary">Backend Repository</span>
+				<span class="material-symbols-outlined" aria-hidden="true"> code </span>
+				<span>{{ 'PROJECT_DETAIL.BACKEND_REPOSITORY' | translate }}</span>
 			</a>
 			}
 
@@ -89,10 +88,9 @@
 				target="_blank"
 				rel="noopener"
 				class="project-link flex items-center text-primary hover:text-primary-dark transition-colors relative pb-1 w-fit"
-				[attr.aria-label]="'View extension GitHub repository for ' + (project()?.title || 'project')"
 			>
-				<span class="material-symbols-outlined"> code </span>
-				<span class="text-primary">Extension Repository</span>
+				<span class="material-symbols-outlined" aria-hidden="true"> code </span>
+				<span>{{ 'PROJECT_DETAIL.EXTENSION_REPOSITORY' | translate }}</span>
 			</a>
 			}
 		</div>

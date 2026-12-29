@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { BehaviorSubject, Observable, catchError, map, of, shareReplay, tap } from 'rxjs';
+import { BehaviorSubject, Observable, catchError, map, of, shareReplay, tap, throwError } from 'rxjs';
 import { Project, ImageFormats } from '../../shared/interfaces/project.interface';
 import { environment } from '../../../environments/environment';
 import { TranslateService } from '@ngx-translate/core';
@@ -70,6 +70,9 @@ export class DataService {
   // Track if data is loaded
   private projectsLoaded = false;
 
+  // Language of the cached projects
+  private cacheLanguage: string | undefined;
+
   // Base URL for images (served from backend)
   private readonly imageBaseUrl = environment.portfolioURL.replace('/api', '');
 
@@ -77,6 +80,17 @@ export class DataService {
   private getLanguageParam(): string | undefined {
     const currentLang = this.translate.getCurrentLang() || this.translate.getFallbackLang();
     return currentLang === 'fr' ? 'fr' : undefined;
+  }
+
+  // The texts depend on the language: forget the projects loaded in another one
+  private checkCacheLanguage(): void {
+    const language = this.getLanguageParam();
+    if (language === this.cacheLanguage) return;
+
+    this.cacheLanguage = language;
+    this.projectsLoaded = false;
+    this.currentRequest = null;
+    this.projectsSubject.next([]);
   }
 
   // Process project data to match frontend model
@@ -180,9 +194,11 @@ export class DataService {
   // provided we always fetch a fresh list from the backend and do not use
   // the cached `projectsSubject` data.
   loadProjects(forceRefresh = false, filters?: Record<string, string | number | boolean | (string | number | boolean)[]>): Observable<Project[]> {
+    this.checkCacheLanguage();
+
     // If we have already loaded projects and aren't forcing a refresh, return cached data
     if (this.projectsLoaded && !forceRefresh) {
-      return this.projects$;
+      return of(this.projectsSubject.getValue());
     }
 
     // If there are no filters and there's already a request in progress, return it
@@ -223,7 +239,8 @@ export class DataService {
       }),
       tap(processedProjects => {
         // Only update the shared cache when there are no filters (we fetched the full list)
-        if (!filters || Object.keys(filters).length === 0) {
+        // and when the language did not change in the meantime
+        if ((!filters || Object.keys(filters).length === 0) && language === this.cacheLanguage) {
           this.projectsSubject.next(processedProjects);
           this.projectsLoaded = true;
           // Clear the current request after completion
@@ -252,6 +269,8 @@ export class DataService {
 
   // Method to get a project by ID
   getProjectById(id: string): Observable<Project> {
+    this.checkCacheLanguage();
+
     // Check if we already have the project locally
     const projects = this.projectsSubject.getValue();
     const cachedProject = projects.find(p => p.id === id);
@@ -269,7 +288,9 @@ export class DataService {
       map(response => this.processProjectData(response.data)),
       catchError(error => {
         console.error(`Error fetching project with ID ${id}:`, error);
-        return of({} as Project);
+        // Unknown project: empty result. Other failures (network, server) are left to the caller
+        if (error.status === 404) return of({} as Project);
+        return throwError(() => error);
       })
     );
   }

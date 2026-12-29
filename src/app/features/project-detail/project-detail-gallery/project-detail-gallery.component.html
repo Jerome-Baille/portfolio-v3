@@ -1,5 +1,5 @@
 <!-- Gallery Section -->
-<section class="mb-16" role="region" aria-label="Project visuals">
+<section class="mb-16" role="region" [attr.aria-label]="'A11Y.GALLERY' | translate">
 	<!-- Main Featured Image -->
 	@if (hasMockups()) {
 		<figure class="material-card-region overflow-hidden mb-8 rounded-lg">
@@ -8,9 +8,12 @@
 				<source [srcset]="featuredMockup().webp" type="image/webp" />
 				<img
 					[src]="featuredMockup().png"
-					[alt]="projectTitle() + ' main mockup'"
+					[alt]="projectTitle()"
+					width="1344"
+					height="768"
 					class="w-full object-contain"
 					loading="eager"
+					fetchpriority="high"
 				/>
 			</picture>
 		</figure>
@@ -18,7 +21,9 @@
 		<figure class="material-card-region overflow-hidden mb-8 rounded-lg">
 			<img
 				src="assets/placeholder-project.svg"
-				[alt]="projectTitle() + ' placeholder'"
+				[alt]="projectTitle()"
+				width="800"
+				height="450"
 				class="w-full object-contain"
 			/>
 		</figure>
@@ -29,7 +34,6 @@
 		<ul
 			class="grid grid-cols-1 md:grid-cols-3 gap-6"
 			role="list"
-			aria-label="Additional project mockups"
 		>
 			@for (item of thumbnailMockups(); track trackByIndex($index, item)) {
 				<li class="contents">
@@ -39,14 +43,16 @@
 						       transition-transform duration-200 hover:scale-[1.02] focus:outline-none 
 						       focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
 					(click)="swapWithMain(item.originalIndex)"
-						[attr.aria-label]="'View ' + projectTitle() + ' mockup ' + (item.originalIndex + 1) + ' in full size'"
+						[attr.aria-label]="'A11Y.VIEW_IMAGE' | translate: { title: projectTitle(), number: item.originalIndex + 1 }"
 					>
 						<picture>
 							<source [srcset]="item.mockup.avif" type="image/avif" />
 							<source [srcset]="item.mockup.webp" type="image/webp" />
 							<img
 								[src]="item.mockup.png"
-								[alt]="projectTitle() + ' mockup ' + (item.originalIndex + 1)"
+								alt=""
+								width="600"
+								height="342"
 								class="w-full h-full object-cover"
 								loading="lazy"
 							/>

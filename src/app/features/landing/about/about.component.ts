@@ -1,8 +1,11 @@
-import { Component, OnInit, signal, inject, computed } from '@angular/core';
+import { Component, DestroyRef, OnInit, signal, inject, computed } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { EMPTY, catchError, switchMap } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import { ViewportAnimationDirective } from '../../../shared/directives';
 import { AboutService, About } from '../../../core/services/about.service';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { LanguageService } from '../../../core/services/language.service';
+import { TranslatePipe } from '@ngx-translate/core';
 import { AboutCarouselComponent } from "../about-carousel/about-carousel.component";
 
 
@@ -27,37 +30,35 @@ export class AboutComponent implements OnInit {
   );
 
   readonly resumeUrl = computed(() => 
-    this.about()?.resume || `${this.backendBaseUrl}/pdf/Jerome BAILLE - Frontend Engineer - MEAN.pdf`
+    this.about()?.resume || `${this.backendBaseUrl}/pdf/Jerome_BAILLE_-_Frontend_Engineer_-_MEAN.pdf`
   );
 
   private svc = inject(AboutService);
-  private translate = inject(TranslateService);
+  private language = inject(LanguageService);
+  private destroyRef = inject(DestroyRef);
 
   ngOnInit(): void {
-    this.loading.set(true);
-    const currentLang = this.translate.getCurrentLang() || this.translate.getFallbackLang();
-    const language = currentLang === 'fr' ? 'fr' : undefined;
-    this.svc.getAbout('main', language).subscribe({
-      next: (resp) => {
-        const about = resp.data;
-        if (about) {
-          const base = environment.portfolioURL.replace('/api', '');
-          // Prepend backend URL to portrait if it's a relative path
-          if (about.portrait && !about.portrait.startsWith('http://') && !about.portrait.startsWith('https://')) {
-            about.portrait = `${base}${about.portrait}`;
-          }
-          // Prepend backend URL to resume if it's a relative path
-          if (about.resume && !about.resume.startsWith('http://') && !about.resume.startsWith('https://')) {
-            about.resume = `${base}${about.resume}`;
-          }
-        }
-        this.about.set(about);
-        this.loading.set(false);
-      },
-      error: (err) => {
-        console.error('Error loading about:', err);
-        this.loading.set(false);
-      }
+    this.language.language$.pipe(
+      switchMap(language => this.svc.getAbout('main', language === 'fr' ? 'fr' : undefined).pipe(
+        catchError(err => {
+          console.error('Error loading about:', err);
+          this.loading.set(false);
+          return EMPTY;
+        })
+      )),
+      takeUntilDestroyed(this.destroyRef)
+    ).subscribe(({ data }) => {
+      this.about.set(data && {
+        ...data,
+        portrait: this.absoluteUrl(data.portrait),
+        resume: this.absoluteUrl(data.resume)
+      });
+      this.loading.set(false);
     });
+  }
+
+  /** Files of the backend are stored with a relative path */
+  private absoluteUrl(path: string | undefined): string | undefined {
+    return !path || /^https?:\/\//.test(path) ? path : `${this.backendBaseUrl}${path}`;
   }
 }

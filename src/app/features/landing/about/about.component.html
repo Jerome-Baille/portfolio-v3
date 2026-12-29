@@ -1,15 +1,10 @@
-<section
-  class="relative py-20 overflow-hidden bg-[rgba(10,35,56,0.7)]"
-  id="about"
-  aria-labelledby="about-heading"
->
+<div class="relative py-20 overflow-hidden bg-[rgba(10,35,56,0.7)]">
   <div class="max-w-6xl mx-auto px-6">
     <h2
       id="about-heading"
       class="text-3xl mb-12 section-title"
       appViewportAnimation
       animationClass="slide-in-left"
-      [repeatAnimation]="true"
     >
       {{ "ABOUT.TITLE" | translate }}
     </h2>
@@ -22,14 +17,13 @@
           appViewportAnimation
           animationClass="fade-in"
           [animationDelay]="200"
-          [repeatAnimation]="true"
         >
           @if (loading()) {
-          <p
-            class="text-gray-100 leading-relaxed mb-6 text-lg font-light text-shadow"
-          >
-            Loading...
-          </p>
+          <div class="flex flex-col gap-3.5 mb-6" aria-hidden="true">
+            @for (line of [1, 2, 3, 4, 5, 6, 7, 8]; track line) {
+            <div class="skeleton h-5"></div>
+            }
+          </div>
           } @if (!loading() && about()) { @for (paragraph of about()!.bio; track
           $index) {
           <p
@@ -45,21 +39,20 @@
           appViewportAnimation
           animationClass="slide-in-up"
           [animationDelay]="400"
-          [repeatAnimation]="true"
         >
           <div class="mb-5" role="region" aria-labelledby="frontend-heading">
-            <h4 id="frontend-heading" class="mb-2.5 text-[#D3AC92] text-lg">
+            <h3 id="frontend-heading" class="mb-2.5 text-[#D3AC92] text-lg">
               Front-End
-            </h4>
+            </h3>
             <div
-              class="flex flex-wrap gap-4"
+              class="flex flex-wrap items-start gap-4" [class.min-h-[92px]]="loading()"
               role="list"
-              aria-label="Frontend skills"
+              aria-labelledby="frontend-heading"
             >
               @if (about()?.skills?.frontend?.length) { @for (skill of
               about()!.skills!.frontend; track skill) {
               <span
-                class="bg-[rgba(18,49,71,0.6)] px-4 py-2 rounded-full text-sm border border-[rgba(211,172,146,0.2)] transition-all duration-300 hover:bg-[rgba(20,55,80,0.75)] hover:-translate-y-1"
+                class="bg-[rgba(18,49,71,0.6)] px-4 py-2 rounded-full text-sm border border-[rgba(211,172,146,0.2)]"
                 role="listitem"
                 >{{ skill }}</span
               >
@@ -68,18 +61,18 @@
           </div>
 
           <div class="mb-5" role="region" aria-labelledby="backend-heading">
-            <h4 id="backend-heading" class="mb-2.5 text-[#D3AC92] text-lg">
+            <h3 id="backend-heading" class="mb-2.5 text-[#D3AC92] text-lg">
               Back-End
-            </h4>
+            </h3>
             <div
-              class="flex flex-wrap gap-4"
+              class="flex flex-wrap items-start gap-4" [class.min-h-[38px]]="loading()"
               role="list"
-              aria-label="Backend skills"
+              aria-labelledby="backend-heading"
             >
               @if (about()?.skills?.backend?.length) { @for (skill of
               about()!.skills!.backend; track skill) {
               <span
-                class="bg-[rgba(18,49,71,0.6)] px-4 py-2 rounded-full text-sm border border-[rgba(211,172,146,0.2)] transition-all duration-300 hover:bg-[rgba(20,55,80,0.75)] hover:-translate-y-1"
+                class="bg-[rgba(18,49,71,0.6)] px-4 py-2 rounded-full text-sm border border-[rgba(211,172,146,0.2)]"
                 role="listitem"
                 >{{ skill }}</span
               >
@@ -88,18 +81,18 @@
           </div>
 
           <div class="mb-5" role="region" aria-labelledby="others-heading">
-            <h4 id="others-heading" class="mb-2.5 text-[#D3AC92] text-lg">
+            <h3 id="others-heading" class="mb-2.5 text-[#D3AC92] text-lg">
               {{ "ABOUT.OTHER_SKILLS" | translate }}
-            </h4>
+            </h3>
             <div
-              class="flex flex-wrap gap-4"
+              class="flex flex-wrap items-start gap-4" [class.min-h-[38px]]="loading()"
               role="list"
-              aria-label="Other skills"
+              aria-labelledby="others-heading"
             >
               @if (about()?.skills?.others?.length) { @for (skill of
               about()!.skills!.others; track skill) {
               <span
-                class="bg-[rgba(18,49,71,0.6)] px-4 py-2 rounded-full text-sm border border-[rgba(211,172,146,0.2)] transition-all duration-300 hover:bg-[rgba(20,55,80,0.75)] hover:-translate-y-1"
+                class="bg-[rgba(18,49,71,0.6)] px-4 py-2 rounded-full text-sm border border-[rgba(211,172,146,0.2)]"
                 role="listitem"
                 >{{ skill }}</span
               >
@@ -113,9 +106,8 @@
           appViewportAnimation
           animationClass="slide-in-left"
           [animationDelay]="600"
-          [repeatAnimation]="true"
-          role="navigation"
-          aria-label="Social links"
+          role="group"
+          [attr.aria-label]="'A11Y.SOCIAL_LINKS' | translate"
         >
           <a
             [href]="
@@ -124,7 +116,7 @@
             target="_blank"
             rel="noopener noreferrer"
             class="flex items-center justify-center w-[50px] h-[50px] rounded-full bg-[rgba(18,49,71,0.6)] text-[#D3AC92] border border-[rgba(211,172,146,0.2)] transition-all duration-300 hover:bg-[#D3AC92] hover:text-[#0C2A42] hover:-translate-y-1 hover:shadow-md"
-            aria-label="LinkedIn profile"
+            [attr.aria-label]="'A11Y.LINKEDIN_PROFILE' | translate"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -143,7 +135,7 @@
             target="_blank"
             rel="noopener noreferrer"
             class="flex items-center justify-center w-[50px] h-[50px] rounded-full bg-[rgba(18,49,71,0.6)] text-[#D3AC92] border border-[rgba(211,172,146,0.2)] transition-all duration-300 hover:bg-[#D3AC92] hover:text-[#0C2A42] hover:-translate-y-1 hover:shadow-md"
-            aria-label="GitHub profile"
+            [attr.aria-label]="'A11Y.GITHUB_PROFILE' | translate"
           >
             <svg
               xmlns="http://www.w3.org/2000/svg"
@@ -162,7 +154,7 @@
             target="_blank"
             rel="noopener noreferrer"
             class="flex items-center justify-center w-[50px] h-[50px] rounded-full bg-[rgba(18,49,71,0.6)] text-[#D3AC92] border border-[rgba(211,172,146,0.2)] transition-all duration-300 hover:bg-[#D3AC92] hover:text-[#0C2A42] hover:-translate-y-1 hover:shadow-md"
-            aria-label="Download resume"
+            [attr.aria-label]="'A11Y.DOWNLOAD_RESUME' | translate"
           >
             <span class="material-symbols-outlined"> file_save </span>
           </a>
@@ -175,11 +167,13 @@
           appViewportAnimation
           animationClass="zoom-in"
           [animationDelay]="300"
-          [repeatAnimation]="true"
         >
           <img
+            loading="lazy"
             [src]="portraitUrl()"
             alt="Jérôme Baille"
+            width="600"
+            height="400"
             class="w-full max-w-[400px] rounded-lg shadow-2xl border-3 border-[rgba(211,172,146,0.2)] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_20px_40px_rgba(0,0,0,0.4)]"
           />
         </div>
@@ -192,10 +186,7 @@
     class="w-full"
     appViewportAnimation
     animationClass="fade-in"
-    [repeatAnimation]="true"
-    role="region"
-    aria-labelledby="certifications-heading"
   >
     <app-about-carousel></app-about-carousel>
   </section>
-</section>
+</div>

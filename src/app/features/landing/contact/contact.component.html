@@ -1,8 +1,4 @@
-<section
-  class="relative py-20 overflow-hidden max-w-2xl mx-auto"
-  id="contact"
-  aria-labelledby="contact-heading"
->
+<div class="relative py-20 overflow-hidden max-w-2xl mx-auto">
   <div class="contact-header p-6">
     <h2 id="contact-heading" class="section-title text-3xl">
       {{ "CONTACT.TITLE" | translate }}
@@ -13,8 +9,8 @@
   <div class="max-w-2xl mx-auto p-6 contact-container">
     <form [formGroup]="contactForm" (ngSubmit)="onSubmit()" class="w-full">
       <!-- Name & Email Row -->
-      <div class="mb-6 flex gap-6">
-        <div class="w-1/2">
+      <div class="mb-6 flex flex-col sm:flex-row gap-6">
+        <div class="w-full sm:w-1/2">
           <label for="name" class="form-label">{{
             "CONTACT.NAME" | translate
           }}</label>
@@ -22,14 +18,16 @@
             type="text"
             id="name"
             formControlName="name"
+            [attr.aria-invalid]="!!getError('name')"
+            [attr.aria-describedby]="getError('name') ? 'name-error' : null"
             autocomplete="name"
             class="form-input"
           />
-          @if (showError('name')) {
-          <p class="form-error">{{ getErrorMessage("name") }}</p>
+          @if (getError('name'); as error) {
+          <p id="name-error" class="form-error">{{ error.key | translate: error.params }}</p>
           }
         </div>
-        <div class="w-1/2">
+        <div class="w-full sm:w-1/2">
           <label for="email" class="form-label">{{
             "CONTACT.EMAIL" | translate
           }}</label>
@@ -37,11 +35,13 @@
             type="email"
             id="email"
             formControlName="email"
+            [attr.aria-invalid]="!!getError('email')"
+            [attr.aria-describedby]="getError('email') ? 'email-error' : null"
             autocomplete="email"
             class="form-input"
           />
-          @if (showError('email')) {
-          <p class="form-error">{{ getErrorMessage("email") }}</p>
+          @if (getError('email'); as error) {
+          <p id="email-error" class="form-error">{{ error.key | translate: error.params }}</p>
           }
         </div>
       </div>
@@ -55,11 +55,13 @@
           type="text"
           id="subject"
           formControlName="subject"
+          [attr.aria-invalid]="!!getError('subject')"
+          [attr.aria-describedby]="getError('subject') ? 'subject-error' : null"
           autocomplete="on"
           class="form-input"
         />
-        @if (showError('subject')) {
-        <p class="form-error">{{ getErrorMessage("subject") }}</p>
+        @if (getError('subject'); as error) {
+        <p id="subject-error" class="form-error">{{ error.key | translate: error.params }}</p>
         }
       </div>
 
@@ -71,12 +73,14 @@
         <textarea
           id="message"
           formControlName="message"
+          [attr.aria-invalid]="!!getError('message')"
+          [attr.aria-describedby]="getError('message') ? 'message-error' : null"
           rows="4"
           autocomplete="on"
           class="form-input"
         ></textarea>
-        @if (showError('message')) {
-        <p class="form-error">{{ getErrorMessage("message") }}</p>
+        @if (getError('message'); as error) {
+        <p id="message-error" class="form-error">{{ error.key | translate: error.params }}</p>
         }
       </div>
 
@@ -108,11 +112,9 @@
         <button
           type="button"
           (click)="closeSuccessMessage()"
-          aria-label="Close"
+          [attr.aria-label]="'CONTACT.CLOSE' | translate"
         >
-          <span class="material-symbols-outlined">{{
-            "CONTACT.CLOSE" | translate
-          }}</span>
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
         </button>
       </div>
       }
@@ -120,14 +122,12 @@
       <!-- Error Message -->
       @if (errorMessage()) {
       <div role="alert" class="alert alert-error">
-        <span>{{ errorMessage() }}</span>
-        <button type="button" (click)="closeErrorMessage()" aria-label="Close">
-          <span class="material-symbols-outlined">{{
-            "CONTACT.CLOSE" | translate
-          }}</span>
+        <span>{{ errorMessage()! | translate }}</span>
+        <button type="button" (click)="closeErrorMessage()" [attr.aria-label]="'CONTACT.CLOSE' | translate">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
         </button>
       </div>
       }
     </form>
   </div>
-</section>
+</div>

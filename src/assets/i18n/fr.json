@@ -32,7 +32,14 @@
     "CLIENT": "Client",
     "ROLE": "Rôle",
     "LINKS": "Liens",
-    "LIVE_DEMO": "Démo"
+    "LIVE_DEMO": "Démo",
+    "NOT_FOUND": "Projet introuvable",
+    "BACK_TO_PROJECTS": "Voir tous les projets",
+    "TECH_STACK": "Technologies",
+    "DATABASE": "Base de données",
+    "EXTENSION": "Extension",
+    "BACKEND_REPOSITORY": "Code du backend",
+    "EXTENSION_REPOSITORY": "Code de l'extension"
   },
   "CONTACT": {
     "TITLE": "Formulaire de contact",
@@ -44,9 +51,51 @@
     "SUCCESS_MESSAGE": "Merci ! Votre message a été envoyé avec succès.",
     "CLOSE": "Fermer",
     "SEND_BUTTON": "Envoyer le message",
-    "SENDING": "Envoi..."
+    "SENDING": "Envoi...",
+    "ERRORS": {
+      "REQUIRED": "Ce champ est obligatoire.",
+      "MIN_LENGTH": "Saisissez au moins {{length}} caractères.",
+      "EMAIL": "Saisissez une adresse email valide.",
+      "SEND_FAILED": "L'envoi a échoué. Veuillez réessayer plus tard."
+    }
   },
   "FOOTER": {
     "RIGHTS_RESERVED": "Tous droits réservés"
+  },
+  "NOT_FOUND": {
+    "TITLE": "Page introuvable",
+    "DESCRIPTION": "Cette page n'existe pas ou a été déplacée.",
+    "BACK_HOME": "Retour à l'accueil"
+  },
+  "SEO": {
+    "HOME": {
+      "TITLE": "Jérôme Baille | Ingénieur Frontend",
+      "DESCRIPTION": "Portfolio de Jérôme Baille, ingénieur frontend spécialisé en Angular, React, Node.js et la stack MEAN, avec plus de 9 ans d'expérience en Europe."
+    },
+    "PROJECTS": {
+      "TITLE": "Projets | Jérôme Baille",
+      "DESCRIPTION": "Applications web réalisées par Jérôme Baille avec Angular, React, Node.js et TypeScript : captures, technologies et démos."
+    },
+    "NOT_FOUND": {
+      "TITLE": "Page introuvable | Jérôme Baille",
+      "DESCRIPTION": "Cette page n'existe pas ou a été déplacée."
+    }
+  },
+  "A11Y": {
+    "LANGUAGE": "Langue",
+    "MAIN_NAVIGATION": "Navigation principale",
+    "SOCIAL_LINKS": "Réseaux sociaux",
+    "GITHUB_PROFILE": "Profil GitHub",
+    "LINKEDIN_PROFILE": "Profil LinkedIn",
+    "DOWNLOAD_RESUME": "Télécharger le CV",
+    "BREADCRUMB": "Fil d'Ariane",
+    "TECHNOLOGIES": "Technologies utilisées",
+    "PROJECT_LINKS": "Liens du projet",
+    "DEMO_OF": "Démo de {{title}}",
+    "CODE_OF": "GitHub : code de {{title}}",
+    "GALLERY": "Images du projet",
+    "VIEW_IMAGE": "{{title}} : afficher l'image {{number}} en grand",
+    "FILTER": "Filtrer les projets par technologie",
+    "LOADING": "Chargement du projet"
   }
 }

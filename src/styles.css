@@ -1,6 +1,16 @@
 @import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Whisper&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
 @import "tailwindcss";
 
+/* Design tokens: generate the text-primary, bg-secondary, font-playfair... utilities */
+@theme {
+  --color-primary: #D3AC92;
+  --color-primary-dark: #b5936d;
+  --color-secondary: #0C2A42;
+  --font-whisper: 'Whisper', cursive;
+  --font-lato: 'Lato', sans-serif;
+  --font-playfair: 'Playfair Display', serif;
+}
+
 :root {
   --title-color: #955922;
   --bg-color: #0C2A42;
@@ -17,6 +27,20 @@
 
 body {
   background-color: var(--bg-color);
+  color: white;
+  margin: 0;
+  padding: 0;
+  font-family: 'Lato', sans-serif;
+}
+
+/* Fixed background on its own layer: scrolling does not repaint the gradients */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  will-change: transform;
   background-image: 
     /* Geometric lines */
     linear-gradient(
@@ -58,11 +82,6 @@ body {
   background-size: 100px 100px, 100px 100px, 140px 140px, 140px 140px, 100% 100%;
   background-position: center center;
   background-blend-mode: normal, normal, normal, normal, normal;
-  background-attachment: fixed;
-  color: white;
-  margin: 0;
-  padding: 0;
-  font-family: 'Lato', sans-serif;
 }
 
 /* Material Design inspired elements */
@@ -71,12 +90,31 @@ body {
   border: 1px solid var(--card-border);
   border-radius: 8px;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1), 0 1px 3px rgba(0, 0, 0, 0.08);
-  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .material-card:hover {
   box-shadow: 0 7px 14px rgba(0, 0, 0, 0.25), 0 5px 5px rgba(0, 0, 0, 0.22);
   background: var(--card-hover);
+}
+
+/* Link stretched over its card (the card must be positioned): one real link, clickable anywhere.
+   Other links of the card need a higher z-index to stay reachable. */
+.card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 8px;
+}
+
+.card-link:focus-visible {
+  outline: none;
+}
+
+.card-link:focus-visible::after {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
 }
 
 /* Add custom animations for the carousel */
@@ -120,49 +158,28 @@ body {
   background-color: #D3AC92;
 }
 
-/* Viewport animation classes - entry animations */
+/* Viewport animation classes ("both" keeps the element hidden during its delay) */
 .fade-in {
-  animation: fadeIn 0.8s ease-in-out forwards;
+  animation: fadeIn 0.8s ease-in-out both;
 }
 
 .slide-in-left {
-  animation: slideInLeft 0.8s ease-out forwards;
+  animation: slideInLeft 0.8s ease-out both;
 }
 
 .slide-in-right {
-  animation: slideInRight 0.8s ease-out forwards;
+  animation: slideInRight 0.8s ease-out both;
 }
 
 .slide-in-up {
-  animation: slideInUp 0.8s ease-out forwards;
+  animation: slideInUp 0.8s ease-out both;
 }
 
 .zoom-in {
-  animation: zoomIn 0.8s ease-out forwards;
+  animation: zoomIn 0.8s ease-out both;
 }
 
-/* Viewport animation classes - exit animations */
-.fade-out {
-  animation: fadeOut 0.6s ease-in-out forwards;
-}
-
-.slide-out-left {
-  animation: slideOutLeft 0.6s ease-out forwards;
-}
-
-.slide-out-right {
-  animation: slideOutRight 0.6s ease-out forwards;
-}
-
-.slide-out-down {
-  animation: slideOutDown 0.6s ease-out forwards;
-}
-
-.zoom-out {
-  animation: zoomOut 0.6s ease-out forwards;
-}
-
-/* Animation keyframes - entry animations */
+/* Animation keyframes */
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -216,65 +233,6 @@ body {
   }
 }
 
-/* Animation keyframes - exit animations */
-@keyframes fadeOut {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-  }
-}
-
-@keyframes slideOutLeft {
-  from {
-    opacity: 1;
-    transform: translateX(0);
-  }
-  to {
-    opacity: 0;
-    transform: translateX(-50px);
-  }
-}
-
-@keyframes slideOutRight {
-  from {
-    opacity: 1;
-    transform: translateX(0);
-  }
-  to {
-    opacity: 0;
-    transform: translateX(50px);
-  }
-}
-
-@keyframes slideOutDown {
-  from {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  to {
-    opacity: 0;
-    transform: translateY(50px);
-  }
-}
-
-@keyframes zoomOut {
-  from {
-    opacity: 1;
-    transform: scale(1);
-  }
-  to {
-    opacity: 0;
-    transform: scale(0.9);
-  }
-}
-
-/* Utility classes for animations */
-.invisible {
-  visibility: hidden;
-}
-
 /* This ensures animations are smooth */
 .transition-all {
   transition: all 0.3s ease;
@@ -282,4 +240,34 @@ body {
 
 button:hover {
   cursor: pointer;
+}
+
+/* Placeholders shown while data is loading */
+.skeleton {
+  background-color: rgba(255, 255, 255, 0.07);
+  border-radius: 8px;
+  animation: skeletonPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes skeletonPulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* Respect the "reduce motion" system setting */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  /* The carousel no longer moves: let the user scroll it */
+  .carousel-viewport {
+    overflow-x: auto;
+  }
 }

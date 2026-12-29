@@ -14,4 +14,6 @@ export class ProjectImageComponent {
   @Input() thumbnails: ImageFormats[] | undefined;
   @Input() screenshot: ImageFormats | undefined;
   @Input() title = '';
+  /** Set for images visible without scrolling; the others load when they come close to the viewport */
+  @Input() eager = false;
 }

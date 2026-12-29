@@ -1,7 +1,7 @@
 <div
 	class="flex flex-wrap gap-4 sm:justify-center mb-8"
 	role="group"
-	aria-label="Filter projects by category"
+	[attr.aria-label]="'A11Y.FILTER' | translate"
 >
 	<button
 		[class.active]="!selectedCategory"

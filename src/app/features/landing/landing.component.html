@@ -1,13 +1,10 @@
-<main role="main" class="flex flex-col gap-80 mb-40">
-  <section id="hero" class="min-h-screen w-full" role="region" aria-label="Home">
+<div class="flex flex-col gap-12 md:gap-16 mb-12 md:mb-16">
+  <section id="hero" class="min-h-screen w-full" role="region" aria-labelledby="name-heading">
     <app-hero></app-hero>
   </section>
   <section
     id="about"
     class="w-full"
-    appViewportAnimation
-    animationClass="fade-in"
-    [repeatAnimation]="true"
     role="region"
     aria-labelledby="about-heading"
   >
@@ -19,7 +16,6 @@
     appViewportAnimation
     animationClass="slide-in-up"
     [animationDelay]="200"
-    [repeatAnimation]="true"
     role="region"
     aria-labelledby="featured-projects-heading"
   >
@@ -31,10 +27,9 @@
     appViewportAnimation
     animationClass="zoom-in"
     [animationDelay]="300"
-    [repeatAnimation]="true"
     role="region"
     aria-labelledby="contact-heading"
   >
     <app-contact></app-contact>
   </section>
-</main>
+</div>

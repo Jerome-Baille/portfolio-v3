@@ -14,7 +14,7 @@
     >
       <div
         class="animate-spin rounded-full h-16 w-16 border-t-4 border-primary border-solid"
-        aria-label="Loading project details"
+        [attr.aria-label]="'A11Y.LOADING' | translate"
       ></div>
     </div>
     }
@@ -26,7 +26,12 @@
       role="alert"
       aria-live="assertive"
     >
-      <h2 class="text-2xl text-red-400 mb-4">Project not found</h2>
+      <h1 class="font-playfair text-3xl text-white mb-8">{{ "PROJECT_DETAIL.NOT_FOUND" | translate }}</h1>
+      <a
+        routerLink="/projects"
+        class="px-6 py-2 rounded-full border border-primary/20 bg-primary/10 text-primary font-medium transition-colors hover:bg-primary hover:text-secondary"
+        >{{ "PROJECT_DETAIL.BACK_TO_PROJECTS" | translate }}</a
+      >
     </div>
     }
     <!-- Project content -->

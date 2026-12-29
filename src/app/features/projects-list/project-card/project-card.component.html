@@ -1,9 +1,6 @@
-<article
-  class="material-card grid grid-rows-[300px_1fr] h-full overflow-hidden mb-8 cursor-pointer border border-primary/10 shadow-lg bg-secondary/30 transition-all hover:border-primary/20"
-  [routerLink]="['/project', project.id]"
+<div
+  class="material-card relative grid grid-rows-[300px_1fr] h-full overflow-hidden mb-8 border border-primary/10 shadow-lg bg-secondary/30 transition-all hover:border-primary/20"
   role="listitem"
-  tabindex="0"
-  [attr.aria-label]="project.title + ' project'"
 >
   <div class="relative overflow-hidden">
     <app-project-image
@@ -11,11 +8,14 @@
       [thumbnails]="project.thumbnails"
       [screenshot]="project.screenshot"
       [title]="project.title"
+      [eager]="eagerImage"
     ></app-project-image>
   </div>
 
   <div class="p-6 flex flex-col h-full">
-    <h3 class="text-2xl font-playfair mb-3 text-white">{{ project.title }}</h3>
+    <h2 class="text-2xl font-playfair mb-3 text-white">
+      <a class="card-link" [routerLink]="['/project', project.id]">{{ project.title }}</a>
+    </h2>
 
     @if (project.subtitle) {
     <p class="text-sm text-primary mb-2">{{ project.subtitle }}</p>
@@ -28,12 +28,12 @@
     <div
       class="flex flex-wrap gap-2 mb-6 relative"
       role="list"
-      aria-label="Technologies used"
+      [attr.aria-label]="'A11Y.TECHNOLOGIES' | translate"
     >
       <app-project-tags [tags]="project.tags"></app-project-tags>
     </div>
 
-    <div class="flex gap-6 mt-auto" role="group" aria-label="Project links">
+    <div class="flex gap-6 mt-auto" role="group" [attr.aria-label]="'A11Y.PROJECT_LINKS' | translate">
       <app-project-links
         [github]="project.github"
         [website]="project.website"
@@ -41,4 +41,4 @@
       ></app-project-links>
     </div>
   </div>
-</article>
+</div>

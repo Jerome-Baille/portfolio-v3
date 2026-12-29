@@ -1,7 +1,6 @@
 import { Component, OnInit, inject } from '@angular/core';
 
 import { NgOptimizedImage, ImageLoader, ImageLoaderConfig } from '@angular/common';
-import { ViewportAnimationDirective } from '../../../shared/directives';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { CertificationService, Certification } from '../../../core/services/certification.service';
 import { environment } from '../../../../environments/environment';
@@ -20,12 +19,15 @@ export const customImageLoader: ImageLoader = (config: ImageLoaderConfig): strin
 @Component({
   selector: 'app-about-carousel',
   standalone: true,
-  imports: [NgOptimizedImage, ViewportAnimationDirective, TranslatePipe],
+  imports: [NgOptimizedImage, TranslatePipe],
   templateUrl: './about-carousel.component.html',
   styleUrl: './about-carousel.component.css'
 })
 export class AboutCarouselComponent implements OnInit {
   certificates: Certificate[] = [];
+
+  /** Without animations the visitor scrolls the strip, which must then be reachable with the keyboard */
+  readonly scrollable = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   private svc = inject(CertificationService);
   private translate = inject(TranslateService);

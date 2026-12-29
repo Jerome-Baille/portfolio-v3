@@ -32,7 +32,14 @@
     "CLIENT": "Client",
     "ROLE": "Role",
     "LINKS": "Links",
-    "LIVE_DEMO": "Live Demo"
+    "LIVE_DEMO": "Live Demo",
+    "NOT_FOUND": "Project not found",
+    "BACK_TO_PROJECTS": "View all projects",
+    "TECH_STACK": "Tech Stack",
+    "DATABASE": "Database",
+    "EXTENSION": "Extension",
+    "BACKEND_REPOSITORY": "Backend Repository",
+    "EXTENSION_REPOSITORY": "Extension Repository"
   },
   "CONTACT": {
     "TITLE": "Get in Touch",
@@ -44,9 +51,51 @@
     "SUCCESS_MESSAGE": "Thank you! Your message has been sent successfully.",
     "CLOSE": "Close",
     "SEND_BUTTON": "Send Message",
-    "SENDING": "Sending..."
+    "SENDING": "Sending...",
+    "ERRORS": {
+      "REQUIRED": "This field is required.",
+      "MIN_LENGTH": "Please enter at least {{length}} characters.",
+      "EMAIL": "Please enter a valid email address.",
+      "SEND_FAILED": "Failed to send the message. Please try again later."
+    }
   },
   "FOOTER": {
     "RIGHTS_RESERVED": "All rights reserved"
+  },
+  "NOT_FOUND": {
+    "TITLE": "Page not found",
+    "DESCRIPTION": "This page does not exist or has been moved.",
+    "BACK_HOME": "Back to home"
+  },
+  "SEO": {
+    "HOME": {
+      "TITLE": "Jérôme Baille | Frontend Engineer",
+      "DESCRIPTION": "Portfolio of Jérôme Baille, a Frontend Engineer specializing in Angular, React, Node.js, and the MEAN stack with 9+ years of experience across Europe."
+    },
+    "PROJECTS": {
+      "TITLE": "Projects | Jérôme Baille",
+      "DESCRIPTION": "Web applications built by Jérôme Baille with Angular, React, Node.js and TypeScript: screenshots, tech stacks and demos."
+    },
+    "NOT_FOUND": {
+      "TITLE": "Page not found | Jérôme Baille",
+      "DESCRIPTION": "This page does not exist or has been moved."
+    }
+  },
+  "A11Y": {
+    "LANGUAGE": "Language",
+    "MAIN_NAVIGATION": "Main navigation",
+    "SOCIAL_LINKS": "Social links",
+    "GITHUB_PROFILE": "GitHub profile",
+    "LINKEDIN_PROFILE": "LinkedIn profile",
+    "DOWNLOAD_RESUME": "Download resume",
+    "BREADCRUMB": "Breadcrumb",
+    "TECHNOLOGIES": "Technologies used",
+    "PROJECT_LINKS": "Project links",
+    "DEMO_OF": "Demo of {{title}}",
+    "CODE_OF": "GitHub: source code of {{title}}",
+    "GALLERY": "Project images",
+    "VIEW_IMAGE": "{{title}}: view image {{number}} in full size",
+    "FILTER": "Filter projects by technology",
+    "LOADING": "Loading project"
   }
 }

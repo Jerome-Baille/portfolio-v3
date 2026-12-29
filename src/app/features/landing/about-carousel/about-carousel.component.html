@@ -1,22 +1,23 @@
-<div class="mt-8 mb-12 py-12 bg-[rgba(10,35,56,0.6)]" id="certifications" aria-labelledby="certifications-heading">
+<div class="mt-8 py-12 bg-[rgba(10,35,56,0.6)]">
   <!-- Heading container with same width as about section heading -->
   <div class="max-w-6xl mx-auto px-6">
-    <h3 id="certifications-heading" class="font-['playfair'] text-2xl text-[#D3AC92] mb-6" appViewportAnimation animationClass="slide-in-left" [repeatAnimation]="true">{{ 'ABOUT.CERTIFICATIONS' | translate }}</h3>
+    <h3 id="certifications-heading" class="font-playfair text-2xl text-[#D3AC92] mb-6">{{ 'ABOUT.CERTIFICATIONS' | translate }}</h3>
   </div>
   
   <!-- Full width carousel container -->
-  <div class="relative overflow-hidden" role="region" aria-label="Certificate carousel">
-    <!-- Update inner carousel container -->
-    <div class="flex flex-nowrap gap-6 py-4 animate-scroll-left min-w-fit w-max px-12">
+  <div class="carousel-viewport relative overflow-hidden min-h-[234px]" role="region" [attr.tabindex]="scrollable ? 0 : null" aria-labelledby="certifications-heading">
+    <!-- pr-6 equals the gap, so that half the width is exactly one loop -->
+    <!-- Eager images: inside a moving, clipped strip, lazy ones would only load once already visible -->
+    <div class="flex flex-nowrap gap-6 pr-6 py-4 animate-scroll-left animate-pause w-max">
       <!-- First copy of certificates -->
-      @for (cert of certificates; track cert.name + '-1'; let i = $index) {
+      @for (cert of certificates; track cert.name + '-1') {
       <div 
         class="flex-shrink-0 w-[200px] md:w-64 transform transition-transform duration-300 p-4 rounded-lg bg-[rgba(18,49,71,0.7)] border border-[rgba(211,172,146,0.2)] shadow-lg hover:shadow-xl hover:-translate-y-[5px] hover:scale-[1.02] hover:border-[rgba(211,172,146,0.4)]"
-        role="group" [attr.aria-label]="cert.name + ' certification'">
+        role="group" [attr.aria-label]="cert.name">
         <div class="flex flex-col items-center">
           <div class="h-28 w-28 mb-3 overflow-hidden rounded flex items-center justify-center bg-transparent">
-            <img [ngSrc]="cert.image" [alt]="cert.name + ' certificate'" width="224" height="224" [sizes]="imageSizes"
-              class="object-contain w-full h-full transition-transform duration-300 filter grayscale hover:grayscale-0" [priority]="i === 0" />
+            <img [ngSrc]="cert.image" [alt]="cert.name" width="224" height="224" [sizes]="imageSizes"
+              class="object-contain w-full h-full transition-transform duration-300 filter grayscale hover:grayscale-0" loading="eager" />
           </div>
           <p class="text-sm text-center text-[#D3AC92] font-light">{{ cert.name }}</p>
         </div>
@@ -27,11 +28,11 @@
       @for (cert of certificates; track cert.name + '-2') {
       <div 
         class="flex-shrink-0 w-[200px] md:w-64 transform transition-transform duration-300 p-4 rounded-lg bg-[rgba(18,49,71,0.7)] border border-[rgba(211,172,146,0.2)] shadow-lg hover:shadow-xl hover:-translate-y-[5px] hover:scale-[1.02] hover:border-[rgba(211,172,146,0.4)]"
-        role="group" [attr.aria-label]="cert.name + ' certification'" aria-hidden="true">
+        role="group" [attr.aria-label]="cert.name" aria-hidden="true">
         <div class="flex flex-col items-center">
           <div class="h-28 w-28 mb-3 overflow-hidden rounded flex items-center justify-center bg-transparent">
-            <img [ngSrc]="cert.image" [alt]="cert.name + ' certificate'" width="224" height="224" [sizes]="imageSizes"
-              class="object-contain w-full h-full transition-transform duration-300 filter grayscale hover:grayscale-0" loading="lazy" />
+            <img [ngSrc]="cert.image" [alt]="cert.name" width="224" height="224" [sizes]="imageSizes"
+              class="object-contain w-full h-full transition-transform duration-300 filter grayscale hover:grayscale-0" loading="eager" />
           </div>
           <p class="text-sm text-center text-[#D3AC92] font-light">{{ cert.name }}</p>
         </div>

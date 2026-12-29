@@ -14,6 +14,29 @@ header.scrolled {
   color: var(--primary);
 }
 
+/* Language buttons */
+.lang-button {
+  min-width: 2rem;
+  padding: 0.25rem;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.75);
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.lang-button + .lang-button {
+  border-left: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.lang-button:hover {
+  color: white;
+}
+
+.lang-button[aria-pressed="true"] {
+  color: var(--primary);
+  font-weight: 700;
+}
+
 /* Mobile nav animation */
 @keyframes slideUp {
   from { transform: translateY(100%); }

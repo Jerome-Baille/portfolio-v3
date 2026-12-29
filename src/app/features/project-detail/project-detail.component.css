@@ -36,8 +36,6 @@
       rgba(211, 172, 146, 0.02) 50px,
       rgba(211, 172, 146, 0.02) 51px
     );
-  /* Add a soft blur for a modern effect */
-  backdrop-filter: blur(5px);
   /* Add subtle shadow edges for depth */
   box-shadow: 
     inset 0 20px 30px -20px rgba(0,0,0,0.6),

@@ -1,13 +1,14 @@
-import { Component, HostListener, inject, OnInit, OnDestroy, ChangeDetectionStrategy, ChangeDetectorRef } from '@angular/core';
+import { Component, inject, OnInit, OnDestroy, ChangeDetectionStrategy, Injector, NgZone, afterNextRender, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { BreakpointObserver } from '@angular/cdk/layout';
 import { Observable, Subject } from 'rxjs';
 import { map, takeUntil, take, filter } from 'rxjs/operators';
-import { Router, NavigationEnd } from '@angular/router';
-import { trigger, transition, style, animate } from '@angular/animations';
+import { Router, NavigationEnd, Scroll } from '@angular/router';
 import { TranslateModule } from '@ngx-translate/core';
+import { LANGUAGES, LanguageService } from '../../services/language.service';
 
-type NavbarSection = 'hero' | 'about' | 'projects' | 'contact' | '';
+const SECTIONS = ['hero', 'about', 'projects', 'contact'] as const;
+type NavbarSection = typeof SECTIONS[number];
 
 @Component({
   selector: 'app-navbar',
@@ -18,135 +19,112 @@ type NavbarSection = 'hero' | 'about' | 'projects' | 'contact' | '';
   templateUrl: './navbar.component.html',
   styleUrls: ['./navbar.component.css'],
   standalone: true,
-  changeDetection: ChangeDetectionStrategy.OnPush,
-  animations: [
-    trigger('fadeIn', [
-      transition(':enter', [
-        style({ opacity: 0 }),
-        animate('300ms ease-in', style({ opacity: 1 }))
-      ])
-    ])
-  ]
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 
 export class NavbarComponent implements OnInit, OnDestroy {
   private breakpointObserver = inject(BreakpointObserver);
   private router = inject(Router);
+  private ngZone = inject(NgZone);
+  private injector = inject(Injector);
   private destroy$ = new Subject<void>();
-  private cdr = inject(ChangeDetectorRef);
-  
+  private sectionObserver: IntersectionObserver | null = null;
+
+  protected readonly language = inject(LanguageService);
+  protected readonly languages = LANGUAGES;
+
   isDesktop$: Observable<boolean> = this.breakpointObserver
     .observe(['(min-width: 768px)'])
     .pipe(
       map(result => result.matches)
     );
 
-  activeSection: NavbarSection = 'hero';
-  isScrolled = false;
-  isLandingPage = true;
+  readonly activeSection = signal<NavbarSection>('hero');
+  readonly isScrolled = signal(false);
+  readonly isLandingPage = signal(true);
 
   ngOnInit() {
-    // Check current route on init
-    this.isLandingPage = this.router.url === '/';
-    this.cdr.markForCheck();
-    
-    // Subscribe to route changes
     this.router.events.pipe(
       filter(event => event instanceof NavigationEnd),
       takeUntil(this.destroy$)
     ).subscribe((event: NavigationEnd) => {
-      this.isLandingPage = event.url === '/';
+      this.isLandingPage.set(this.isLandingUrl(event.urlAfterRedirects));
+      this.sectionObserver?.disconnect();
 
-      // Reset active section when not on landing page
-      if (!this.isLandingPage) {
-        this.activeSection = '';
-      } else {
-        // If we're back to the landing page, update active section based on scroll
-        this.checkScrollPosition();
+      if (this.isLandingPage()) {
+        this.activeSection.set('hero');
+        // Wait until the landing sections are in the DOM
+        afterNextRender(() => this.observeSections(), { injector: this.injector });
       }
     });
 
-    // Check scroll position on init to set correct navbar state
-    this.checkScrollPosition();
+    // Outside Angular: scrolling only triggers change detection when a signal changes
+    this.ngZone.runOutsideAngular(() => {
+      window.addEventListener('scroll', this.onScroll, { passive: true });
+    });
+    this.onScroll();
   }
 
-  @HostListener('window:scroll')
-  onScroll() {
-    this.checkScrollPosition();
-  }
-  
-  checkScrollPosition() {
-    this.isScrolled = window.scrollY > 20;
+  private readonly onScroll = (): void => {
+    this.isScrolled.set(window.scrollY > 20);
+  };
 
-    // Only update active section if on landing page
-    if (!this.isLandingPage) {
-      return;
-    }
+  /** Highlights the section crossing a line located at 40% of the viewport height */
+  private observeSections(): void {
+    this.ngZone.runOutsideAngular(() => {
+      this.sectionObserver = new IntersectionObserver(
+        entries => {
+          const current = entries.find(entry => entry.isIntersecting);
+          if (current) this.activeSection.set(current.target.id as NavbarSection);
+        },
+        { rootMargin: '-40% 0px -60% 0px' }
+      );
 
-    const sections = ['about', 'projects', 'contact'] as const;
-    // Use a fixed offset of 48px for the header
-    const offset = 48;
-    const scrollPosition = window.scrollY + offset;
-
-    for (const section of sections) {
-      const element = document.getElementById(section);
-      if (element) {
-        const top = element.offsetTop;
-        const bottom = top + element.offsetHeight;
-
-        if (scrollPosition >= top && scrollPosition < bottom) {
-          this.activeSection = section;
-          return;
-        }
+      for (const id of SECTIONS) {
+        const element = document.getElementById(id);
+        if (element) this.sectionObserver.observe(element);
       }
-    }
-
-    // If at the top of the page
-    if (window.scrollY < 100) {
-      this.activeSection = 'hero';
-    }
-    this.cdr.markForCheck();
+    });
   }
 
   scrollToSection(sectionId: NavbarSection, event: Event) {
-    if (event && typeof event.preventDefault === 'function') {
-      event.preventDefault();
-    }
+    event.preventDefault();
 
-    // Subscribe to the next NavigationEnd *before* navigating so we don't miss it
-    const scrollOnNavigationEnd = () => {
+    if (!this.isLandingUrl(this.router.url)) {
+      // Wait for the router to reset the scroll position of the new page, then scroll to the section
       this.router.events.pipe(
-        filter(e => e instanceof NavigationEnd),
+        filter(e => e instanceof Scroll),
         take(1)
-      ).subscribe(() => {
-        // Give the DOM a tick to render the landing sections, then scroll
-        setTimeout(() => this.performScrollToSection(sectionId), 0);
-      });
-    };
-
-    if (this.router.url !== '/') {
-      scrollOnNavigationEnd();
+      ).subscribe(() => setTimeout(() => this.performScrollToSection(sectionId), 0));
       this.router.navigate(['']);
     } else {
       setTimeout(() => this.performScrollToSection(sectionId), 0);
     }
   }
-  
+
+  /** The landing page may have query parameters or a fragment (shared links, campaigns...) */
+  private isLandingUrl(url: string): boolean {
+    return url.split(/[?#]/)[0] === '/';
+  }
+
   private performScrollToSection(sectionId: NavbarSection) {
     // Use a fixed offset of 48px for the header
     const headerOffset = 48;
     const element = document.getElementById(sectionId);
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const behavior: ScrollBehavior = reducedMotion ? 'auto' : 'smooth';
 
     if (element) {
       const targetPosition = element.offsetTop - headerOffset;
-      window.scrollTo({ top: Math.max(0, targetPosition), behavior: 'smooth' });
+      window.scrollTo({ top: Math.max(0, targetPosition), behavior });
     } else if (sectionId === 'hero') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior });
     }
   }
 
-
   ngOnDestroy(): void {
+    window.removeEventListener('scroll', this.onScroll);
+    this.sectionObserver?.disconnect();
     this.destroy$.next();
     this.destroy$.complete();
   }
