@@ -1,4 +1,4 @@
-import { Component, DestroyRef, OnInit, signal, inject } from '@angular/core';
+import { Component, DestroyRef, OnInit, signal, inject, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { switchMap } from 'rxjs';
 
@@ -13,6 +13,7 @@ import { TranslatePipe } from '@ngx-translate/core';
   standalone: true,
   imports: [RouterModule, TranslatePipe],
   templateUrl: './featured-projects.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './featured-projects.component.css'
 })
 export class FeaturedProjectsComponent implements OnInit {

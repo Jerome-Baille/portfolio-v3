@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
 interface Github {
@@ -12,6 +12,7 @@ interface Github {
   standalone: true,
   imports: [TranslatePipe],
   templateUrl: './project-links.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './project-links.component.css'
 })
 export class ProjectLinksComponent {

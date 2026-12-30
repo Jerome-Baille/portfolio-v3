@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 
 import { ImageFormats } from '../../../../shared/interfaces/project.interface';
 
@@ -7,6 +7,7 @@ import { ImageFormats } from '../../../../shared/interfaces/project.interface';
   standalone: true,
   imports: [],
   templateUrl: './project-image.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './project-image.component.css'
 })
 export class ProjectImageComponent {

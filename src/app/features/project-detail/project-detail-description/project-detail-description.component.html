@@ -46,11 +46,11 @@
 		}
 			@if (project()?.website) {
 			<a
-				[href]="project()?.website"
+				[href]="$safeNavigationMigration(project()?.website)"
 				target="_blank"
 				rel="noopener"
 				class="project-link flex items-center text-primary hover:text-primary-dark transition-colors relative pb-1 w-fit"
-				[attr.aria-label]="'A11Y.DEMO_OF' | translate: { title: project()?.title }"
+				[attr.aria-label]="'A11Y.DEMO_OF' | translate: { title: $safeNavigationMigration(project()?.title) }"
 			>
 				<span class="material-symbols-outlined" aria-hidden="true"> open_in_new </span>
 				<span>{{ 'PROJECT_DETAIL.LIVE_DEMO' | translate }}</span>
@@ -59,11 +59,11 @@
 
 			@if (project()?.github && project()?.github?.frontend) {
 			<a
-				[href]="project()?.github?.frontend"
+				[href]="$safeNavigationMigration(project()?.github?.frontend)"
 				target="_blank"
 				rel="noopener"
 				class="project-link flex items-center text-primary hover:text-primary-dark transition-colors relative pb-1 w-fit"
-				[attr.aria-label]="'A11Y.CODE_OF' | translate: { title: project()?.title }"
+				[attr.aria-label]="'A11Y.CODE_OF' | translate: { title: $safeNavigationMigration(project()?.title) }"
 			>
 				<span class="material-symbols-outlined" aria-hidden="true"> code </span>
 				<span>GitHub</span>
@@ -72,7 +72,7 @@
 
 			@if (project()?.github && project()?.github?.backend) {
 			<a
-				[href]="project()?.github?.backend"
+				[href]="$safeNavigationMigration(project()?.github?.backend)"
 				target="_blank"
 				rel="noopener"
 				class="project-link flex items-center text-primary hover:text-primary-dark transition-colors relative pb-1 w-fit"
@@ -84,7 +84,7 @@
 
 			@if (project()?.github && project()?.github?.extension) {
 			<a
-				[href]="project()?.github?.extension"
+				[href]="$safeNavigationMigration(project()?.github?.extension)"
 				target="_blank"
 				rel="noopener"
 				class="project-link flex items-center text-primary hover:text-primary-dark transition-colors relative pb-1 w-fit"

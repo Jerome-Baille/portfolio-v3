@@ -1,5 +1,5 @@
 import { EnvironmentProviders, Provider } from '@angular/core';
-import { provideHttpClient } from '@angular/common/http';
+import { provideHttpClient, withXhr } from '@angular/common/http';
 import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideRouter } from '@angular/router';
 import { provideTranslateService } from '@ngx-translate/core';
@@ -8,7 +8,7 @@ import { Project } from '../app/shared/interfaces/project.interface';
 /** Providers needed by most components. Without translations, the pipe displays the keys. */
 export function provideTesting(lang = 'fr'): (Provider | EnvironmentProviders)[] {
   return [
-    provideHttpClient(),
+    provideHttpClient(withXhr()),
     provideHttpClientTesting(),
     provideRouter([]),
     provideTranslateService({ lang })

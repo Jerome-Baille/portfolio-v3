@@ -1,4 +1,4 @@
-import { Component, DestroyRef, OnInit, signal, inject } from '@angular/core';
+import { Component, DestroyRef, OnInit, signal, inject, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { RouterModule } from '@angular/router';
@@ -15,6 +15,7 @@ import { TranslatePipe } from '@ngx-translate/core';
   standalone: true,
   imports: [RouterModule, ProjectFilterComponent, ProjectsGridComponent, TranslatePipe],
   templateUrl: './projects-list.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './projects-list.component.css'
 })
 export class ProjectsListComponent implements OnInit {

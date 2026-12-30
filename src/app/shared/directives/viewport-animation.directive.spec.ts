@@ -1,9 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ViewportAnimationDirective } from './viewport-animation.directive';
 
 @Component({
   imports: [ViewportAnimationDirective],
+  changeDetection: ChangeDetectionStrategy.Eager,
   template: '<div appViewportAnimation animationClass="slide" [animationDelay]="50"><span></span></div>'
 })
 class HostComponent {}

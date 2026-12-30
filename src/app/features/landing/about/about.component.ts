@@ -1,4 +1,4 @@
-import { Component, DestroyRef, OnInit, signal, inject, computed } from '@angular/core';
+import { Component, DestroyRef, OnInit, signal, inject, computed, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { EMPTY, catchError, switchMap } from 'rxjs';
 import { environment } from '../../../../environments/environment';
@@ -14,6 +14,7 @@ import { AboutCarouselComponent } from "../about-carousel/about-carousel.compone
   standalone: true,
   imports: [ViewportAnimationDirective, TranslatePipe, AboutCarouselComponent],
   templateUrl: './about.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./about.component.css']
 })
 export class AboutComponent implements OnInit {

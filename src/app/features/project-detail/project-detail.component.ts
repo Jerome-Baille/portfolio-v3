@@ -1,4 +1,4 @@
-import { Component, DestroyRef, OnInit, signal, inject } from '@angular/core';
+import { Component, DestroyRef, OnInit, signal, inject, ChangeDetectionStrategy } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { ActivatedRoute, RouterModule } from '@angular/router';
@@ -19,6 +19,7 @@ import { ProjectDetailBreadcrumbComponent } from "./project-detail-breadcrumb/pr
   standalone: true,
   imports: [RouterModule, TranslatePipe, ProjectDetailHeaderComponent, ProjectDetailGalleryComponent, ProjectDetailDescriptionComponent, ProjectDetailTechStackComponent, ProjectDetailBreadcrumbComponent],
   templateUrl: './project-detail.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './project-detail.component.css'
 })
 export class ProjectDetailComponent implements OnInit {

@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 
 
 @Component({
@@ -6,6 +6,7 @@ import { Component, Input } from '@angular/core';
   standalone: true,
   imports: [],
   templateUrl: './project-description.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './project-description.component.css'
 })
 export class ProjectDescriptionComponent {

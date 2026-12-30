@@ -2,13 +2,13 @@
 <picture>
   <source
     [srcset]="
-      thumbnails && thumbnails.length > 0 ? thumbnails[0].avif : (mockups && mockups.length > 0 ? mockups[0].avif : screenshot?.avif)
+      thumbnails && thumbnails.length > 0 ? thumbnails[0].avif : (mockups && mockups.length > 0 ? mockups[0].avif : $safeNavigationMigration(screenshot?.avif))
     "
     type="image/avif"
   />
   <source
     [srcset]="
-      thumbnails && thumbnails.length > 0 ? thumbnails[0].webp : (mockups && mockups.length > 0 ? mockups[0].webp : screenshot?.webp)
+      thumbnails && thumbnails.length > 0 ? thumbnails[0].webp : (mockups && mockups.length > 0 ? mockups[0].webp : $safeNavigationMigration(screenshot?.webp))
     "
     type="image/webp"
   />
@@ -16,7 +16,7 @@
     [attr.loading]="eager ? 'eager' : 'lazy'"
     width="600"
     height="342"
-    [src]="thumbnails && thumbnails.length > 0 ? thumbnails[0].png : (mockups && mockups.length > 0 ? mockups[0].png : screenshot?.png)"
+    [src]="thumbnails && thumbnails.length > 0 ? thumbnails[0].png : (mockups && mockups.length > 0 ? mockups[0].png : $safeNavigationMigration(screenshot?.png))"
     [alt]="title"
     class="w-full h-full object-cover transition-transform duration-500 ease-in-out group-hover:scale-105"
   />

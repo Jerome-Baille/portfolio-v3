@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 import { RouterModule } from '@angular/router';
 import { Project } from '../../../shared/interfaces/project.interface';
 import { ProjectImageComponent } from './project-image/project-image.component';
@@ -12,6 +12,7 @@ import { TranslatePipe } from '@ngx-translate/core';
   standalone: true,
   imports: [RouterModule, ProjectImageComponent, ProjectDescriptionComponent, ProjectTagsComponent, ProjectLinksComponent, TranslatePipe],
   templateUrl: './project-card.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './project-card.component.css'
 })
 export class ProjectCardComponent {

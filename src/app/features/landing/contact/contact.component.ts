@@ -1,4 +1,4 @@
-import { Component, ElementRef, signal, inject, DestroyRef } from '@angular/core';
+import { Component, ElementRef, signal, inject, DestroyRef, ChangeDetectionStrategy } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { finalize, timer } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -12,6 +12,7 @@ type ContactField = 'name' | 'email' | 'subject' | 'message';
   standalone: true,
   imports: [ReactiveFormsModule, TranslatePipe],
   templateUrl: './contact.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './contact.component.css'
 })
 export class ContactComponent {

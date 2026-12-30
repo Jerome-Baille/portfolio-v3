@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { HeroComponent } from './hero/hero.component';
 import { ViewportAnimationDirective } from '../../shared/directives';
 import { AboutComponent } from './about/about.component';
@@ -16,6 +16,7 @@ import { ContactComponent } from './contact/contact.component';
     ViewportAnimationDirective
   ],
   templateUrl: './landing.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './landing.component.css'
 })
 export class LandingComponent {

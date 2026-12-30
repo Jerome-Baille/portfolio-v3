@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
 
 import { NgOptimizedImage, ImageLoader, ImageLoaderConfig } from '@angular/common';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
@@ -21,6 +21,7 @@ export const customImageLoader: ImageLoader = (config: ImageLoaderConfig): strin
   standalone: true,
   imports: [NgOptimizedImage, TranslatePipe],
   templateUrl: './about-carousel.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './about-carousel.component.css'
 })
 export class AboutCarouselComponent implements OnInit {

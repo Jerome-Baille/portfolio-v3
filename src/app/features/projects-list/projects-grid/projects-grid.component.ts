@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, ChangeDetectionStrategy } from '@angular/core';
 
 import { Project } from '../../../shared/interfaces/project.interface';
 import { ProjectCardComponent } from '../project-card/project-card.component';
@@ -9,6 +9,7 @@ import { TranslatePipe } from '@ngx-translate/core';
   standalone: true,
   imports: [ProjectCardComponent, TranslatePipe],
   templateUrl: './projects-grid.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrl: './projects-grid.component.css'
 })
 export class ProjectsGridComponent {
