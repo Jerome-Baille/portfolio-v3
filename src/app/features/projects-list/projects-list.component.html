@@ -8,7 +8,7 @@
     <!-- Background remains in CSS for complex gradients and patterns -->
   </div>
   <div class="relative z-10 max-w-6xl mx-auto px-6 py-10">
-    <h1 id="projects-heading" class="section-title text-3xl mb-10">
+    <h1 id="projects-heading" class="section-title text-4xl mb-12">
       {{ "PROJECTS.TITLE" | translate }}
     </h1>
 
@@ -23,7 +23,7 @@
     @if (loading() && projects().length === 0) {
     <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" aria-hidden="true">
       @for (item of [1, 2, 3, 4, 5, 6]; track item) {
-      <div class="skeleton h-[640px]"></div>
+      <div class="skeleton h-[600px]"></div>
       }
     </div>
     } @else {

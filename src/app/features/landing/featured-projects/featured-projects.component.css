@@ -1,5 +1,5 @@
 .project-card {
-  border: 1px solid rgba(211, 172, 146, 0.1);
+  border: 1px solid color-mix(in srgb, var(--primary) 10%, transparent);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
   background: rgba(12, 42, 66, 0.3);
   display: grid;
@@ -26,7 +26,7 @@
 }
 
 .project-card:hover {
-  border-color: rgba(211, 172, 146, 0.2);
+  border-color: color-mix(in srgb, var(--primary) 20%, transparent);
   z-index: 2;
 }
 
@@ -52,24 +52,24 @@
         45deg,
         transparent,
         transparent 10px,
-        rgba(211, 172, 146, 0.03) 10px,
-        rgba(211, 172, 146, 0.03) 11px
+        color-mix(in srgb, var(--primary) 3%, transparent) 10px,
+        color-mix(in srgb, var(--primary) 3%, transparent) 11px
       ),
     /* Horizontal lines */
       repeating-linear-gradient(
         to right,
         transparent,
         transparent 50px,
-        rgba(211, 172, 146, 0.02) 50px,
-        rgba(211, 172, 146, 0.02) 51px
+        color-mix(in srgb, var(--primary) 2%, transparent) 50px,
+        color-mix(in srgb, var(--primary) 2%, transparent) 51px
       ),
     /* Vertical lines */
       repeating-linear-gradient(
         to bottom,
         transparent,
         transparent 50px,
-        rgba(211, 172, 146, 0.02) 50px,
-        rgba(211, 172, 146, 0.02) 51px
+        color-mix(in srgb, var(--primary) 2%, transparent) 50px,
+        color-mix(in srgb, var(--primary) 2%, transparent) 51px
       );
   /* Add subtle shadow edges for depth */
   box-shadow: inset 0 20px 30px -20px rgba(0, 0, 0, 0.6),
@@ -189,77 +189,6 @@
   flex: 1;
 }
 
-.project-tag {
-  background-color: rgba(211, 172, 146, 0.15);
-  color: var(--primary);
-  border: 1px solid rgba(211, 172, 146, 0.3);
-  transition: background-color 0.3s ease;
-}
-
-.project-link {
-  position: relative;
-  color: var(--primary);
-  font-weight: 500;
-  transition: color 0.3s ease;
-  display: inline-flex;
-  align-items: center;
-  padding: 0.5rem 0;
-}
-
-.project-link:after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 0;
-  height: 2px;
-  background-color: var(--primary);
-  transition: width 0.3s ease;
-}
-
-.project-link:hover {
-  color: var(--primary-dark);
-}
-
-.project-link:hover:after {
-  width: 100%;
-}
-
-.project-link-icon {
-  margin-left: 6px;
-}
-
-.view-all-link {
-  position: relative;
-  color: var(--primary);
-  font-weight: 500;
-  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
-  display: inline-flex;
-  align-items: center;
-  padding: 0.5rem 1rem;
-  border: 1px solid rgba(211, 172, 146, 0.2);
-  border-radius: 9999px;
-  background-color: rgba(211, 172, 146, 0.1);
-
-  @media screen and (max-width: 768px) {
-    margin: auto;
-  }
-}
-
-.view-all-link:hover {
-  background-color: var(--primary);
-  color: var(--bg-color);
-  border-color: var(--primary);
-}
-
-.view-all-link i {
-  transition: transform 0.3s ease;
-}
-
-.view-all-link:hover i {
-  transform: translateX(4px);
-}
-
 @media (min-width: 768px) {
   .featured-projects-section {
     min-height: 600px; /* Set a minimum height to prevent layout shifts */
@@ -281,17 +210,9 @@
     background: transparent;
   }
 
-  /* Keep padding and positioning but adjust text color for content in logo cards */
+  /* Keep padding and positioning for content in logo cards */
   .project-card:not(:first-child) .project-content {
     background: transparent;
-  }
-
-  .project-card:not(:first-child) h3 {
-    color: var(--text-color);
-  }
-
-  .project-card:not(:first-child) .project-description {
-    color: var(--text-muted);
   }
 
   /* When any card (except first) is hovered, remove card effect from first card */
@@ -309,21 +230,9 @@
     background: transparent;
   }
 
-  .projects-grid:has(.project-card:nth-child(n + 2):hover)
-    .project-card:first-child
-    h3 {
-    color: var(--text-color);
-  }
-
-  .projects-grid:has(.project-card:nth-child(n + 2):hover)
-    .project-card:first-child
-    .project-description {
-    color: var(--text-muted);
-  }
-
   /* Restore card effect when logo cards are hovered */
   .project-card:not(:first-child):hover {
-    border: 1px solid rgba(211, 172, 146, 0.2);
+    border: 1px solid color-mix(in srgb, var(--primary) 20%, transparent);
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
     background: rgba(12, 42, 66, 0.3);
   }
@@ -331,14 +240,6 @@
   /* Restore background for content when logo cards are hovered */
   .project-card:not(:first-child):hover .project-content {
     background: rgba(12, 42, 66, 0.3);
-  }
-
-  .project-card:not(:first-child):hover h3 {
-    color: white;
-  }
-
-  .project-card:not(:first-child):hover .project-description {
-    color: var(--gray-300);
   }
 
   /* Show mockup by default on first card */

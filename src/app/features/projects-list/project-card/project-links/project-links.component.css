@@ -3,6 +3,9 @@
 	display: flex;
 	align-items: center;
 	gap: 0.5rem;
+	/* 44px touch target; the negative margin limits the extra space */
+	min-height: 2.75rem;
+	margin-block: -0.375rem;
 }
 
 .project-link:hover {
@@ -12,7 +15,7 @@
 .project-link::after {
 	content: '';
 	position: absolute;
-	bottom: 0;
+	bottom: 0.375rem;
 	left: 0;
 	width: 0;
 	height: 2px;

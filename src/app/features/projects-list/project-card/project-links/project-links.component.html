@@ -3,28 +3,22 @@
   <a
   [href]="github.frontend"
   target="_blank"
-  class="project-link flex items-center text-primary hover:text-primary-dark transition-colors relative z-2 pb-1 w-fit"
+  class="project-link flex items-center text-primary hover:text-primary-dark transition-colors relative z-2 w-fit"
   [attr.aria-label]="'A11Y.CODE_OF' | translate: { title }"
 >
   <span class="material-symbols-outlined" aria-hidden="true"> code </span>
   GitHub
-  <span class="ml-1" aria-hidden="true"
-    ><i class="fas fa-code-branch text-xs"></i
-  ></span>
   </a>
 }
 @if (website) {
   <a
   [href]="website"
   target="_blank"
-  class="project-link flex items-center text-primary hover:text-primary-dark transition-colors relative z-2 pb-1 w-fit"
+  class="project-link flex items-center text-primary hover:text-primary-dark transition-colors relative z-2 w-fit"
   [attr.aria-label]="'A11Y.DEMO_OF' | translate: { title }"
 >
   <span class="material-symbols-outlined" aria-hidden="true"> open_in_new </span>
   {{ 'PROJECTS.LINK.DEMO' | translate }}
-  <span class="ml-1" aria-hidden="true"
-    ><i class="fas fa-external-link-alt text-xs"></i
-  ></span>
   </a>
 }
 </div>

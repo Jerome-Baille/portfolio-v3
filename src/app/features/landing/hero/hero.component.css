@@ -7,7 +7,8 @@
     flex-direction: column;
     justify-content: center;
     align-items: center;
-    padding: 5cqw;
+    /* Not in cqw: on the container itself, cqw would refer to the viewport */
+    padding: min(30px, 4.5vw);
     background-color: #fffef8;
     box-shadow: 
         0 15px 30px -10px rgba(0, 0, 0, 0.3), 

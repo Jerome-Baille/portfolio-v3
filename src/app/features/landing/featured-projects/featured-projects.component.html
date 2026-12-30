@@ -9,7 +9,7 @@
       </h2>
       <a
         routerLink="/projects"
-        class="view-all-link"
+        class="btn btn-secondary self-start sm:self-auto"
       >
         {{ "PROJECTS.VIEW_ALL" | translate }}
       </a>
@@ -55,11 +55,11 @@
           </picture>
           }
         </div>
-        <div class="project-content sm:p-6">
-          <h3 class="text-[18px] sm:text-2xl font-playfair text-white">
+        <div class="project-content pr-4 md:p-6">
+          <h3 class="text-xl font-playfair text-white">
             <a class="card-link" [routerLink]="['/project', project.id]">{{ project.title }}</a>
           </h3>
-          <p class="project-description text-gray-300 text-[14px] sm:text-base">
+          <p class="project-description text-primary text-sm sm:text-base">
             {{ project.subtitle }}
           </p>
         </div>

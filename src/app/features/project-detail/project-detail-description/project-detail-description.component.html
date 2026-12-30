@@ -1,13 +1,13 @@
 <!-- Project description and details (moved from parent) -->
 <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
 	<div class="md:col-span-2">
-		<h2 class="section-title text-2xl mb-6" id="about-project">
+		<h2 class="section-title text-3xl mb-8" id="about-project">
 			{{ 'PROJECT_DETAIL.ABOUT_PROJECT' | translate }}
 		</h2>
 		<p class="text-gray-300 mb-6">{{ project()?.description }}</p>
 		@if (project()?.involvement) {
 		<div class="mb-6">
-			<h3 class="text-lg text-white mb-2" id="involvement">
+			<h3 class="text-xl text-white mb-3" id="involvement">
 				{{ 'PROJECT_DETAIL.MY_INVOLVEMENT' | translate }}
 			</h3>
 			<p class="text-gray-300">{{ project()?.involvement }}</p>
@@ -49,7 +49,7 @@
 				[href]="$safeNavigationMigration(project()?.website)"
 				target="_blank"
 				rel="noopener"
-				class="project-link flex items-center text-primary hover:text-primary-dark transition-colors relative pb-1 w-fit"
+				class="project-link flex items-center text-primary hover:text-primary-dark transition-colors relative w-fit"
 				[attr.aria-label]="'A11Y.DEMO_OF' | translate: { title: $safeNavigationMigration(project()?.title) }"
 			>
 				<span class="material-symbols-outlined" aria-hidden="true"> open_in_new </span>
@@ -62,7 +62,7 @@
 				[href]="$safeNavigationMigration(project()?.github?.frontend)"
 				target="_blank"
 				rel="noopener"
-				class="project-link flex items-center text-primary hover:text-primary-dark transition-colors relative pb-1 w-fit"
+				class="project-link flex items-center text-primary hover:text-primary-dark transition-colors relative w-fit"
 				[attr.aria-label]="'A11Y.CODE_OF' | translate: { title: $safeNavigationMigration(project()?.title) }"
 			>
 				<span class="material-symbols-outlined" aria-hidden="true"> code </span>
@@ -75,7 +75,7 @@
 				[href]="$safeNavigationMigration(project()?.github?.backend)"
 				target="_blank"
 				rel="noopener"
-				class="project-link flex items-center text-primary hover:text-primary-dark transition-colors relative pb-1 w-fit"
+				class="project-link flex items-center text-primary hover:text-primary-dark transition-colors relative w-fit"
 			>
 				<span class="material-symbols-outlined" aria-hidden="true"> code </span>
 				<span>{{ 'PROJECT_DETAIL.BACKEND_REPOSITORY' | translate }}</span>
@@ -87,7 +87,7 @@
 				[href]="$safeNavigationMigration(project()?.github?.extension)"
 				target="_blank"
 				rel="noopener"
-				class="project-link flex items-center text-primary hover:text-primary-dark transition-colors relative pb-1 w-fit"
+				class="project-link flex items-center text-primary hover:text-primary-dark transition-colors relative w-fit"
 			>
 				<span class="material-symbols-outlined" aria-hidden="true"> code </span>
 				<span>{{ 'PROJECT_DETAIL.EXTENSION_REPOSITORY' | translate }}</span>

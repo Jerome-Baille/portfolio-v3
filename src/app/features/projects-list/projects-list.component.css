@@ -13,24 +13,24 @@
             45deg,
             transparent,
             transparent 10px,
-            rgba(211, 172, 146, 0.03) 10px,
-            rgba(211, 172, 146, 0.03) 11px
+            color-mix(in srgb, var(--primary) 3%, transparent) 10px,
+            color-mix(in srgb, var(--primary) 3%, transparent) 11px
         ),
         /* Horizontal lines */
         repeating-linear-gradient(
             to right,
             transparent,
             transparent 50px,
-            rgba(211, 172, 146, 0.02) 50px,
-            rgba(211, 172, 146, 0.02) 51px
+            color-mix(in srgb, var(--primary) 2%, transparent) 50px,
+            color-mix(in srgb, var(--primary) 2%, transparent) 51px
         ),
         /* Vertical lines */
         repeating-linear-gradient(
             to bottom,
             transparent,
             transparent 50px,
-            rgba(211, 172, 146, 0.02) 50px,
-            rgba(211, 172, 146, 0.02) 51px
+            color-mix(in srgb, var(--primary) 2%, transparent) 50px,
+            color-mix(in srgb, var(--primary) 2%, transparent) 51px
         );
 }
 

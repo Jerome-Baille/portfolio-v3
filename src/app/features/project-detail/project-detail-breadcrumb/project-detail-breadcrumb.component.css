@@ -7,7 +7,7 @@
 	display: flex;
 	gap: 0.5rem;
 	align-items: center;
-	font-size: 0.9rem;
+	font-size: 0.875rem;
 	color: var(--muted-text, #9aa4b2);
 }
 
@@ -19,7 +19,13 @@
 .breadcrumb-link {
 	color: var(--primary);
 	text-decoration: none;
+	/* 44px touch target; the negative margin limits the extra space */
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.75rem;
+	margin-block: -0.5rem;
 	padding: 0.25rem 0.5rem;
+	margin-left: -0.5rem; /* aligns the text with the title below */
 	border-radius: 9999px;
 	transition: background-color 0.18s ease, color 0.18s ease;
 }
@@ -29,7 +35,7 @@
 	color: var(--primary-dark, #0b4569);
 }
 
-.breadcrumb-separator { color: rgba(255,255,255,0.12); }
+.breadcrumb-separator { color: inherit; }
 
-.breadcrumb-current { color: #e6eef6; font-weight: 600; }
+.breadcrumb-current { color: #e6eef6; font-weight: 700; }
 

@@ -1,9 +1,9 @@
-<div class="relative py-20 overflow-hidden max-w-2xl mx-auto">
-  <div class="contact-header p-6">
+<div class="relative py-20 max-w-2xl mx-auto">
+  <div class="contact-header px-6">
     <h2 id="contact-heading" class="section-title text-3xl">
       {{ "CONTACT.TITLE" | translate }}
     </h2>
-    <p class="my-5">{{ "CONTACT.DESCRIPTION" | translate }}</p>
+    <p class="mt-6 mb-8">{{ "CONTACT.DESCRIPTION" | translate }}</p>
   </div>
 
   <div class="max-w-2xl mx-auto p-6 contact-container">
@@ -66,7 +66,7 @@
       </div>
 
       <!-- Message -->
-      <div class="mb-10">
+      <div class="mb-8">
         <label for="message" class="form-label">{{
           "CONTACT.MESSAGE" | translate
         }}</label>
@@ -85,10 +85,10 @@
       </div>
 
       <!-- Submit Button -->
-      <div class="mb-6 flex justify-end">
+      <div class="flex justify-end">
         <button
           type="submit"
-          class="submit-btn"
+          class="btn btn-primary"
           [disabled]="isLoading()"
           [class.opacity-70]="isLoading()"
         >

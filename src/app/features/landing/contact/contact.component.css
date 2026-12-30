@@ -2,11 +2,11 @@
   position: relative;
   background: rgba(12, 42, 66, 0.9);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
-  border: 1px solid rgba(211, 172, 146, 0.25);
+  border: 1px solid color-mix(in srgb, var(--primary) 25%, transparent);
   z-index: 1;
 
   @media screen and (min-width: 768px) {
-    border-radius: 12px;
+    border-radius: 8px;
   }
 }
 
@@ -19,15 +19,15 @@
   bottom: 0;
   background: linear-gradient(
       135deg,
-      rgba(211, 172, 146, 0.05) 0%,
+      color-mix(in srgb, var(--primary) 5%, transparent) 0%,
       transparent 100%
     ),
     radial-gradient(
       circle at 70% 30%,
-      rgba(211, 172, 146, 0.08) 0%,
+      color-mix(in srgb, var(--primary) 8%, transparent) 0%,
       transparent 70%
     );
-  border-radius: 12px;
+  border-radius: 8px;
   z-index: -1;
 }
 
@@ -35,13 +35,14 @@
 .contact-container input,
 .contact-container textarea {
   background-color: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--card-border);
+  border: 1px solid color-mix(in srgb, var(--primary) 70%, transparent); /* 3:1 contrast with the background */
   color: white;
 }
 
 .contact-container input:focus,
 .contact-container textarea:focus {
   border-color: var(--primary);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 50%, transparent);
   background-color: rgba(255, 255, 255, 0.1);
 }
 
@@ -49,7 +50,7 @@
 .form-label {
   display: block;
   text-transform: uppercase;
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   font-weight: 700;
   margin-bottom: 0.5rem;
   letter-spacing: 0.05em;
@@ -70,46 +71,19 @@
 .form-input:focus {
   outline: none;
   background-color: #374151;
-  border-color: #d3ac92;
+  border-color: var(--primary);
 }
 
 .form-error {
-  font-size: 0.75rem;
-  font-style: italic;
+  font-size: 0.875rem;
   margin-top: 0.25rem;
   color: #fca5a5;
 }
 
-.submit-btn {
-  font-weight: 700;
-  padding: 0.5rem 1rem;
-  border-radius: 0.25rem;
-  display: flex;
-  align-items: center;
-  background-color: #d3ac92;
-  color: #0c2a42;
-  cursor: pointer;
-  border: none;
-}
-
-.submit-btn:hover {
-  background-color: #c19b81;
-}
-
-.submit-btn:focus {
-  outline: none;
-  box-shadow: 0 0 0 2px rgba(211, 172, 146, 0.5);
-}
-
-.submit-btn:disabled {
-  cursor: not-allowed;
-  opacity: 0.7;
-}
-
 .alert {
-  margin-top: 1rem;
+  margin-top: 1.5rem;
   padding: 1rem;
-  border-radius: 0.375rem;
+  border-radius: 8px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -126,6 +100,14 @@
 }
 
 .alert button {
+  /* 44px touch target; the negative margin keeps the alert height */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -0.625rem;
   background: none;
   border: none;
   color: inherit;
@@ -136,6 +118,8 @@
   opacity: 0.8;
 }
 
-.alert button:focus {
-  outline: none;
+.alert button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 0.25rem;
 }

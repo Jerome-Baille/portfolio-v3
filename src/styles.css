@@ -13,16 +13,16 @@
 
 :root {
   --title-color: #955922;
-  --bg-color: #0C2A42;
+  --bg-color: var(--color-secondary);
   --bg-texture-color: #0a2338;
   --texture-highlight: rgba(255, 255, 255, 0.03);
   --texture-shadow: rgba(0, 0, 0, 0.15);
   --geo-line-color: rgba(139, 90, 43, 0.09);
-  --primary: #D3AC92;
-  --primary-dark: #b5936d;
+  --primary: var(--color-primary);
+  --primary-dark: var(--color-primary-dark);
   --card-bg: rgba(18, 49, 71, 0.6);
   --card-hover: rgba(20, 55, 80, 0.75);
-  --card-border: rgba(211, 172, 146, 0.2);
+  --card-border: color-mix(in srgb, var(--primary) 20%, transparent);
 }
 
 body {
@@ -98,6 +98,63 @@ body::before {
   background: var(--card-hover);
 }
 
+/* Shared buttons and tags (in a layer, so that utilities can still override them) */
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.5rem;
+    border: 1px solid transparent;
+    border-radius: 9999px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+  }
+
+  .btn:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  .btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+
+  .btn-primary {
+    background-color: var(--primary);
+    color: var(--bg-color);
+  }
+
+  .btn-primary:hover {
+    background-color: #c19b81;
+  }
+
+  .btn-secondary {
+    background-color: color-mix(in srgb, var(--primary) 10%, transparent);
+    border-color: color-mix(in srgb, var(--primary) 20%, transparent);
+    color: var(--primary);
+  }
+
+  .btn-secondary:hover {
+    background-color: var(--primary);
+    border-color: var(--primary);
+    color: var(--bg-color);
+  }
+
+  .tag {
+    padding: 0.25rem 0.75rem;
+    border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+    border-radius: 9999px;
+    background-color: color-mix(in srgb, var(--primary) 15%, transparent);
+    color: var(--primary);
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+}
+
 /* Link stretched over its card (the card must be positioned): one real link, clickable anywhere.
    Other links of the card need a higher z-index to stay reachable. */
 .card-link::after {
@@ -143,7 +200,7 @@ body::before {
 /* Add section title styles */
 .section-title {
   font-family: 'Playfair Display', serif;
-  color: #D3AC92;
+  color: var(--primary);
   position: relative;
   display: inline-block;
 }
@@ -155,7 +212,7 @@ body::before {
   left: 0;
   width: 60px;
   height: 3px;
-  background-color: #D3AC92;
+  background-color: var(--primary);
 }
 
 /* Viewport animation classes ("both" keeps the element hidden during its delay) */

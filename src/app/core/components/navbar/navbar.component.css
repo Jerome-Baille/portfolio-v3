@@ -16,15 +16,24 @@ header.scrolled {
 
 /* Language buttons */
 .lang-button {
-  min-width: 2rem;
-  padding: 0.25rem;
+  /* 44px touch target; the negative margin keeps the header height */
+  position: relative;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  margin-block: -0.25rem;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.75);
   cursor: pointer;
   transition: color 0.3s ease;
 }
 
-.lang-button + .lang-button {
+.lang-button + .lang-button::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  height: 1.25rem;
+  transform: translateY(-50%);
   border-left: 1px solid rgba(255, 255, 255, 0.3);
 }
 
