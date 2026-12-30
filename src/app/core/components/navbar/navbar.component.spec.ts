@@ -35,7 +35,7 @@ describe('NavbarComponent', () => {
 
   it('should mark the current language and change it', () => {
     const language = TestBed.inject(LanguageService);
-    const change = spyOn(language, 'change');
+    const change = vi.spyOn(language, 'change').mockReturnValue();
     language.current.set('fr');
     fixture.detectChanges();
 
@@ -44,7 +44,7 @@ describe('NavbarComponent', () => {
     expect(en.getAttribute('aria-pressed')).toBe('false');
 
     en.click();
-    expect(change).toHaveBeenCalledOnceWith('en');
+    expect(change).toHaveBeenCalledExactlyOnceWith('en');
   });
 
   it('should not mark any section outside the landing page', () => {

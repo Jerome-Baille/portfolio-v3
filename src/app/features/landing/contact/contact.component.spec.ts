@@ -8,7 +8,7 @@ describe('ContactComponent', () => {
   let component: ContactComponent;
   let fixture: ComponentFixture<ContactComponent>;
   let element: HTMLElement;
-  const emailService = jasmine.createSpyObj<EmailService>('EmailService', ['sendEmail']);
+  const emailService = { sendEmail: vi.fn<EmailService['sendEmail']>() };
   const validForm = { name: 'Jane', email: 'jane@example.com', subject: 'Hello', message: 'A long enough message' };
 
   beforeEach(async () => {
@@ -20,7 +20,7 @@ describe('ContactComponent', () => {
     fixture = TestBed.createComponent(ContactComponent);
     component = fixture.componentInstance;
     element = fixture.nativeElement;
-    emailService.sendEmail.calls.reset();
+    emailService.sendEmail.mockReset();
     fixture.detectChanges();
   });
 
@@ -60,24 +60,24 @@ describe('ContactComponent', () => {
   });
 
   it('should send the form then reset it', () => {
-    emailService.sendEmail.and.returnValue(of('OK'));
+    emailService.sendEmail.mockReturnValue(of('OK'));
     component.contactForm.setValue(validForm);
     component.onSubmit();
 
-    expect(emailService.sendEmail).toHaveBeenCalledOnceWith(validForm);
-    expect(component.submitSuccess()).toBeTrue();
-    expect(component.isLoading()).toBeFalse();
+    expect(emailService.sendEmail).toHaveBeenCalledExactlyOnceWith(validForm);
+    expect(component.submitSuccess()).toBe(true);
+    expect(component.isLoading()).toBe(false);
     expect(component.contactForm.getRawValue().name).toBe('');
   });
 
   it('should keep the message when sending fails', () => {
-    spyOn(console, 'error');
-    emailService.sendEmail.and.returnValue(throwError(() => new Error('failed')));
+    vi.spyOn(console, 'error').mockReturnValue();
+    emailService.sendEmail.mockReturnValue(throwError(() => new Error('failed')));
     component.contactForm.setValue(validForm);
     component.onSubmit();
 
     expect(component.errorMessage()).toBe('CONTACT.ERRORS.SEND_FAILED');
-    expect(component.isLoading()).toBeFalse();
+    expect(component.isLoading()).toBe(false);
     expect(component.contactForm.getRawValue()).toEqual(validForm);
   });
 });

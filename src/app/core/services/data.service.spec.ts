@@ -48,7 +48,7 @@ describe('DataService', () => {
     let completed = false;
     service.getFilteredProjects({ tags: 'B' }).subscribe({ next: result => (filtered = result), complete: () => (completed = true) });
     expect(filtered.map(project => project.id)).toEqual(['new']);
-    expect(completed).toBeTrue();
+    expect(completed).toBe(true);
   });
 
   it('should load the projects again in another language', () => {
@@ -81,7 +81,7 @@ describe('DataService', () => {
       ])
     });
 
-    expect(project.featured).toBeFalse();
+    expect(project.featured).toBe(false);
     expect(project.mockups.map(mockup => mockup.png)).toEqual([`${imageUrl}/images/1.png`, `${imageUrl}/images/2.png`]);
     expect(project.thumbnails?.map(thumbnail => thumbnail.png)).toEqual([`${imageUrl}/images/thumbs/1.png`, `${imageUrl}/images/2.png`]);
     expect(project.logo).toEqual({ png: 'https://example.com/logo.png', avif: '', webp: '', backgroundColor: '#fff' });
@@ -89,7 +89,7 @@ describe('DataService', () => {
 
   it('should tell an unknown project from a server failure', () => {
     setup();
-    spyOn(console, 'error');
+    vi.spyOn(console, 'error').mockReturnValue();
     const url = `${environment.projectURL}/unknown?language=fr`;
     let project: Project | undefined;
     let status = 0;
@@ -105,7 +105,7 @@ describe('DataService', () => {
 
   it('should request the projects again after a failure', () => {
     setup();
-    spyOn(console, 'error');
+    vi.spyOn(console, 'error').mockReturnValue();
     let projects: Project[] | undefined;
 
     service.loadProjects().subscribe(result => (projects = result));

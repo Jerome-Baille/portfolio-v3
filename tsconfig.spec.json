@@ -5,6 +5,10 @@
   "compilerOptions": {
     "outDir": "./out-tsc/spec",
     "allowJs": false,
+    "typeRoots": [
+      "node_modules/@types",
+      "node_modules"
+    ],
     "types": [
       "vitest/globals"
     ]

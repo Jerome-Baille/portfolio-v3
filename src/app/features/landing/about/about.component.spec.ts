@@ -32,7 +32,7 @@ describe('AboutComponent', () => {
       data: { id: 'main', bio: ['Bio'], skills: { frontend: ['Angular'], backend: [], others: [] }, resume: '/pdf/cv.pdf' }
     });
 
-    expect(component.loading()).toBeFalse();
+    expect(component.loading()).toBe(false);
     expect(component.resumeUrl()).toMatch(/^https?:\/\/.+\/pdf\/cv\.pdf$/);
   });
 });

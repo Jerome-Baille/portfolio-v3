@@ -25,7 +25,7 @@ describe('LandingComponent', () => {
 
   it('should contain the sections targeted by the navigation', () => {
     for (const id of ['hero', 'about', 'projects', 'contact']) {
-      expect(element.querySelector(`#${id}`)).withContext(id).not.toBeNull();
+      expect(element.querySelector(`#${id}`), id).not.toBeNull();
     }
   });
 });

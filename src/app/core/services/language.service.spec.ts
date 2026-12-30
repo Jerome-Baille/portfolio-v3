@@ -9,7 +9,7 @@ describe('LanguageService', () => {
 
   function create(): LanguageService {
     TestBed.configureTestingModule({ providers: provideTesting() });
-    spyOn(TestBed.inject(TranslateService), 'getBrowserLang').and.returnValue(browserLanguage);
+    vi.spyOn(TestBed.inject(TranslateService), 'getBrowserLang').mockReturnValue(browserLanguage);
     const service = TestBed.inject(LanguageService);
     service.initialize().subscribe();
     return service;
@@ -56,8 +56,8 @@ describe('LanguageService', () => {
   it('should keep the current language when the other one cannot be loaded', () => {
     browserLanguage = 'fr';
     const service = create();
-    spyOn(console, 'error');
-    spyOn(TestBed.inject(TranslateService), 'use').and.returnValue(throwError(() => new Error('offline')));
+    vi.spyOn(console, 'error').mockReturnValue();
+    vi.spyOn(TestBed.inject(TranslateService), 'use').mockReturnValue(throwError(() => new Error('offline')));
 
     service.change('en');
 

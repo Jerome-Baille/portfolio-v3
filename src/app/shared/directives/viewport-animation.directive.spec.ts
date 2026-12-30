@@ -11,15 +11,15 @@ class HostComponent {}
 
 describe('ViewportAnimationDirective', () => {
   let notify: (isIntersecting: boolean) => void;
-  let disconnect: jasmine.Spy;
+  let disconnect: ReturnType<typeof vi.fn>;
 
   function create(reducedMotion = false): HTMLElement {
-    disconnect = jasmine.createSpy('disconnect');
-    spyOn(window, 'matchMedia').and.returnValue({ matches: reducedMotion } as MediaQueryList);
-    spyOn(window, 'IntersectionObserver').and.callFake(function (callback: IntersectionObserverCallback) {
+    disconnect = vi.fn();
+    vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: reducedMotion } as MediaQueryList);
+    vi.spyOn(window, 'IntersectionObserver').mockImplementation(function (callback: IntersectionObserverCallback) {
       notify = isIntersecting => callback([{ isIntersecting } as IntersectionObserverEntry], {} as IntersectionObserver);
       return { observe: () => undefined, disconnect } as unknown as IntersectionObserver;
-    } as unknown as (callback: IntersectionObserverCallback) => IntersectionObserver);
+    });
 
     const fixture = TestBed.createComponent(HostComponent);
     fixture.detectChanges();

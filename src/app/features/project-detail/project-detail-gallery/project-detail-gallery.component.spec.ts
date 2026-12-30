@@ -38,7 +38,7 @@ describe('ProjectDetailGalleryComponent', () => {
     fixture.detectChanges();
 
     expect(component.featuredMockup().png).toBe('/screenshot.png');
-    expect(component.hasAdditionalMockups()).toBeFalse();
+    expect(component.hasAdditionalMockups()).toBe(false);
   });
 
   it('should return to the first image when the project changes', () => {

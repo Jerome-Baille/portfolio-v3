@@ -8,10 +8,10 @@ import { Project } from '../../shared/interfaces/project.interface';
 import { ProjectDetailComponent } from './project-detail.component';
 
 describe('ProjectDetailComponent', () => {
-  const seo = jasmine.createSpyObj<SeoService>('SeoService', ['update']);
+  const seo = { update: vi.fn<SeoService['update']>() };
 
   function create(result: Observable<Project>): ComponentFixture<ProjectDetailComponent> {
-    seo.update.calls.reset();
+    seo.update.mockReset();
     TestBed.configureTestingModule({
       imports: [ProjectDetailComponent],
       providers: [
@@ -30,7 +30,7 @@ describe('ProjectDetailComponent', () => {
     const fixture = create(of(createProject()));
 
     expect(fixture.nativeElement.querySelector('h1').textContent).toContain('Kanap');
-    expect(seo.update).toHaveBeenCalledOnceWith({
+    expect(seo.update).toHaveBeenCalledExactlyOnceWith({
       title: 'Kanap | Jérôme Baille',
       description: 'Description of Kanap',
       path: '/project/kanap'
@@ -41,14 +41,14 @@ describe('ProjectDetailComponent', () => {
     const fixture = create(of({} as Project));
 
     expect(fixture.nativeElement.querySelector('[role="alert"]')).not.toBeNull();
-    expect(seo.update).toHaveBeenCalledOnceWith(jasmine.objectContaining({ index: false }));
+    expect(seo.update).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ index: false }));
   });
 
   it('should stop loading when the request fails', () => {
-    spyOn(console, 'error');
+    vi.spyOn(console, 'error').mockReturnValue();
     const fixture = create(throwError(() => new Error('failed')));
 
-    expect(fixture.componentInstance.loading()).toBeFalse();
-    expect(fixture.componentInstance.error()).toBeTrue();
+    expect(fixture.componentInstance.loading()).toBe(false);
+    expect(fixture.componentInstance.error()).toBe(true);
   });
 });
