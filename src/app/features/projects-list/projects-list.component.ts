@@ -15,7 +15,7 @@ import { TranslatePipe } from '@ngx-translate/core';
   standalone: true,
   imports: [RouterModule, ProjectFilterComponent, ProjectsGridComponent, TranslatePipe],
   templateUrl: './projects-list.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './projects-list.component.css'
 })
 export class ProjectsListComponent implements OnInit {

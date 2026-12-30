@@ -7,7 +7,7 @@ import { ImageFormats } from '../../../../shared/interfaces/project.interface';
   standalone: true,
   imports: [],
   templateUrl: './project-image.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './project-image.component.css'
 })
 export class ProjectImageComponent {

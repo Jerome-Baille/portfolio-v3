@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, ChangeDetectionStrategy } from '@angular/core';
+import { Component, OnInit, inject, signal, ChangeDetectionStrategy } from '@angular/core';
 
 import { NgOptimizedImage, ImageLoader, ImageLoaderConfig } from '@angular/common';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
@@ -21,11 +21,11 @@ export const customImageLoader: ImageLoader = (config: ImageLoaderConfig): strin
   standalone: true,
   imports: [NgOptimizedImage, TranslatePipe],
   templateUrl: './about-carousel.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './about-carousel.component.css'
 })
 export class AboutCarouselComponent implements OnInit {
-  certificates: Certificate[] = [];
+  readonly certificates = signal<Certificate[]>([]);
 
   /** Without animations the visitor scrolls the strip, which must then be reachable with the keyboard */
   readonly scrollable = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -40,11 +40,11 @@ export class AboutCarouselComponent implements OnInit {
   ngOnInit(): void {
     this.svc.getCertifications(100, true).subscribe({
       next: resp => {
-        this.certificates = (resp.data || []).map((c: Certification) => {
+        this.certificates.set((resp.data || []).map((c: Certification) => {
           const imagePath = c.formats.png || c.formats.webp || c.formats.avif || '';
           const image = imagePath.startsWith('http') ? imagePath : `${this.backendBaseUrl}${imagePath}`;
           return { name: c.name, image };
-        });
+        }));
       },
       error: err => {
         console.error('Error loading certifications', err);

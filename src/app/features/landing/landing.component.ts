@@ -16,7 +16,7 @@ import { ContactComponent } from './contact/contact.component';
     ViewportAnimationDirective
   ],
   templateUrl: './landing.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './landing.component.css'
 })
 export class LandingComponent {

@@ -14,7 +14,7 @@ import { AboutCarouselComponent } from "../about-carousel/about-carousel.compone
   standalone: true,
   imports: [ViewportAnimationDirective, TranslatePipe, AboutCarouselComponent],
   templateUrl: './about.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrls: ['./about.component.css']
 })
 export class AboutComponent implements OnInit {

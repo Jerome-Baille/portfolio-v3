@@ -10,7 +10,7 @@
     <!-- Eager images: inside a moving, clipped strip, lazy ones would only load once already visible -->
     <div class="flex flex-nowrap gap-6 pr-6 py-4 animate-scroll-left animate-pause w-max">
       <!-- First copy of certificates -->
-      @for (cert of certificates; track cert.name + '-1') {
+      @for (cert of certificates(); track cert.name + '-1') {
       <div 
         class="flex-shrink-0 w-[200px] md:w-64 transform transition-transform duration-300 p-4 rounded-lg bg-[rgba(18,49,71,0.7)] border border-[rgba(211,172,146,0.2)] shadow-lg hover:shadow-xl hover:-translate-y-[5px] hover:scale-[1.02] hover:border-[rgba(211,172,146,0.4)]"
         role="group" [attr.aria-label]="cert.name">
@@ -25,7 +25,7 @@
       }
 
       <!-- Duplicated certificates for seamless looping -->
-      @for (cert of certificates; track cert.name + '-2') {
+      @for (cert of certificates(); track cert.name + '-2') {
       <div 
         class="flex-shrink-0 w-[200px] md:w-64 transform transition-transform duration-300 p-4 rounded-lg bg-[rgba(18,49,71,0.7)] border border-[rgba(211,172,146,0.2)] shadow-lg hover:shadow-xl hover:-translate-y-[5px] hover:scale-[1.02] hover:border-[rgba(211,172,146,0.4)]"
         role="group" [attr.aria-label]="cert.name" aria-hidden="true">

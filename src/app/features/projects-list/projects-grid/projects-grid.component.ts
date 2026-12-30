@@ -9,7 +9,7 @@ import { TranslatePipe } from '@ngx-translate/core';
   standalone: true,
   imports: [ProjectCardComponent, TranslatePipe],
   templateUrl: './projects-grid.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './projects-grid.component.css'
 })
 export class ProjectsGridComponent {

@@ -12,7 +12,7 @@ type ContactField = 'name' | 'email' | 'subject' | 'message';
   standalone: true,
   imports: [ReactiveFormsModule, TranslatePipe],
   templateUrl: './contact.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './contact.component.css'
 })
 export class ContactComponent {

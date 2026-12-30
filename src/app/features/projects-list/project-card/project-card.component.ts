@@ -12,7 +12,7 @@ import { TranslatePipe } from '@ngx-translate/core';
   standalone: true,
   imports: [RouterModule, ProjectImageComponent, ProjectDescriptionComponent, ProjectTagsComponent, ProjectLinksComponent, TranslatePipe],
   templateUrl: './project-card.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './project-card.component.css'
 })
 export class ProjectCardComponent {

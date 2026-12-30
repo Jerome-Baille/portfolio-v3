@@ -4,7 +4,7 @@ import { ViewportAnimationDirective } from './viewport-animation.directive';
 
 @Component({
   imports: [ViewportAnimationDirective],
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: '<div appViewportAnimation animationClass="slide" [animationDelay]="50"><span></span></div>'
 })
 class HostComponent {}

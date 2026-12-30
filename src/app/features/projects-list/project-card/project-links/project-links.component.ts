@@ -12,7 +12,7 @@ interface Github {
   standalone: true,
   imports: [TranslatePipe],
   templateUrl: './project-links.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './project-links.component.css'
 })
 export class ProjectLinksComponent {

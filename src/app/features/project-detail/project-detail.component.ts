@@ -19,7 +19,7 @@ import { ProjectDetailBreadcrumbComponent } from "./project-detail-breadcrumb/pr
   standalone: true,
   imports: [RouterModule, TranslatePipe, ProjectDetailHeaderComponent, ProjectDetailGalleryComponent, ProjectDetailDescriptionComponent, ProjectDetailTechStackComponent, ProjectDetailBreadcrumbComponent],
   templateUrl: './project-detail.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './project-detail.component.css'
 })
 export class ProjectDetailComponent implements OnInit {

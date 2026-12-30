@@ -13,7 +13,7 @@ import { TranslatePipe } from '@ngx-translate/core';
   standalone: true,
   imports: [RouterModule, TranslatePipe],
   templateUrl: './featured-projects.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './featured-projects.component.css'
 })
 export class FeaturedProjectsComponent implements OnInit {
